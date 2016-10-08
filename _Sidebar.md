@@ -1,10 +1,10 @@
-# Main
+## Main
 * [Home][home]
 
-# Installation
+## Installation
 * [Installation and Setup][installation]
 
-# Provenance Language Documentation
+## Provenance Language Documentation
 * [SQL Extensions][provsql]
 * [Why- and Why-not for Datalog][provdl]
 
