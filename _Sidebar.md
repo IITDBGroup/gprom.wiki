@@ -1,5 +1,5 @@
 # GProM Wiki
-<img src="./images/gpromlogo.jpg" alt="GProM Logo" style="width: 100px;"/>
+<img src="https://github.com/IITDBGroup/gprom/wiki//images/gpromlogo.jpg" alt="GProM Logo" style="width: 100px;"/>
 
 ## Main
 * [Home][home]
