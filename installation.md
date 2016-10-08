@@ -16,7 +16,8 @@ The following tools are optional, but useful for development:
 + A profiler: e.g., **gprof** or **google performance tools**
 + **valgrind**
 + **readline**: to have a command history in the GProM shell
-	
++ **ant**: to build the Java bindings (currently not fully operational)
+
 ## Optional dependencies
 
 To build with Oracle support you need to install:
@@ -65,8 +66,7 @@ ln -s libclntsh.so.XX.Y libclntsh.so
 ln -s libocci.so.XX.Y libocci.so
 ```
 
-You need to tell your system where to find these libraries. There are several ways how to do 
-
+You need to tell your system where to find these libraries. There are several ways how to do this.
 
 One option is to set the `LD_LIBRARY_PATH` path variable in your shell profile (e.g., `.bashrc`). Add your oracle instantclient path, e.g., `$HOME/instantclient`. Add the following line to the end of your `.bashrc` file:
 
