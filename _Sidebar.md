@@ -1,3 +1,6 @@
+# GProM Wiki
+<img src="./images/gpromlogo.jpg" alt="GProM Logo" style="width: 100px;"/>
+
 ## Main
 * [Home][home]
 
