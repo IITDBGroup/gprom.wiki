@@ -18,7 +18,7 @@ The following tools are optional, but useful for development:
 + **readline**: to have a command history in the GProM shell
 + **ant**: to build the Java bindings (currently not fully operational)
 
-## Optional dependencies
+## Optional dependencies (for backends)
 
 To build with Oracle support you need to install:
 
@@ -28,6 +28,10 @@ To build with Oracle support you need to install:
 To build with PostgreSQL support you need to install:
 
 + PostgreSQL's **libpq** client library
+
+To build with SQLite support you need to install
+
++ SQLite3, install the development version as package  **sqlite3-dev** 
 
 # Quick Walk-through
 
@@ -87,7 +91,7 @@ ln -s libclntsh.dylib.XX.Y libclntsh.dylib
 ln -s libocci.dylib.XX.Y libocci.dylib
 ```
 
-## Install the OCILIB library
+## Install the OCILIB library (OPTIONAL)
 
 **OCILIB** is an open-source library that provides a more convenient wrapper around **OCI**.
 
@@ -124,15 +128,36 @@ make
 sudo make install
 ```
 
+## Install Oracle (OPTIONAL)
+
+If you do not have access to an Oracle database to be used with GProM, consider installing one. Some versions of the database are available for download here [http://www.oracle.com/technetwork/database/enterprise-edition/downloads/index.html](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/index.html). 
+
 ## Install and setup the PostgreSQL libpq (OPTIONAL)
 
-The steps in this section have to be followed if you plan to install with PostgreSQL backend support. On most systems you can use the package manager to install **libpq**. For example, on Ubuntu
+The steps in this section have to be followed if you plan to install with PostgreSQL backend support. On most systems you can use the package manager to install **libpq**. For example, on Ubuntu or Debian
 
 ```sh
 sudo apt-get install libpq-dev
 ```
+Unless you plan to connect to an existing Postgres database server, you may also want to install PostgreSQL itself:
 
-On Mac OS X you can use a package manager like `fink`, `homebrew`, or `macports`. Alternatively, you can build PostgreSQL from source or install one of the prepackaged binaries.
+```sh
+sudo apt-get install postgresql
+```
+
+On Mac OS X you can use a package manager like `fink`, `homebrew`, or `macports`. Alternatively, you can build PostgreSQL from source or install one of the prepackaged binaries: [https://www.postgresql.org/download/](https://www.postgresql.org/download/).
+
+## Install and setup SQLite (OPTIONAL)
+
+If you install with SQLite backend support, then you need to install the sqlite3 development version. Using a package manager install **sqlite3-dev**
+
+For example, on Ubuntu or Debian
+
+```sh
+sudo apt-get install sqlite3-dev
+```
+
+On Mac OS X you can use a package manager like `fink`, `homebrew`, or `macports`. Alternatively, build SQLite from source: [https://sqlite.org/download.html](https://sqlite.org/download.html).
 
 ## Build GProM ##
 
