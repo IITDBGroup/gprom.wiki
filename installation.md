@@ -178,8 +178,9 @@ cd $HOME/gprom
 	+ `--with-oci-headers=X` - set location of Oracle OCI library header files
 	+ `--with-ocilib=X` - set location of OCILIB library
 	+ `--with-libpq=X` - set location of PostgreSQL libpq library
-	+ `--disable-oracle` - do not build with support for Oracle backends 
+	+ `--disable-oracle` - do not build with support for Oracle backends
 	+ `--disable-postgres` - do not build with support for Postgres backends
+        + `--disable-sqlite` - do not build with support for SQLite backends
 
 Assuming you have installed OCILIB into `$HOME/ocilib` and OCI into `$HOME/instantclient`, you would run configure like this:
 
@@ -187,7 +188,7 @@ Assuming you have installed OCILIB into `$HOME/ocilib` and OCI into `$HOME/insta
 ./configure --with-oci-lib=$HOME/instantclient --with-oci-headers=$HOME/instantclient/sdk/include --with-ocilib=$HOME/ocilib
 ```
 
-If `configure` does not find either OCI or OCILIB then there will be an error message. In this case you need to make sure that the paths you provide are correct and the your environment is set up correctly (e.g., `LD_LIBRARY_PATH` respective `DYLD_LIBRARY_PATH`).
+If you are building with Oracle backend support and `configure` does not find either OCI or OCILIB then there will be an error message. In this case you need to make sure that the paths you provide are correct and the your environment is set up correctly (e.g., `LD_LIBRARY_PATH` respective `DYLD_LIBRARY_PATH`). Same applies for `libpq` (PostgreSQL backends) and `sqlite3-dev` (SQLite backends).
 
 + Now you can build the system by calling make:
 
@@ -216,6 +217,7 @@ Below is a description of all GProM-specific configure options.
 + `--disable-assert` - Turn off assertions
 + `--disable-oracle` - Disable compilation with support for Oracle backends
 + `--disable-postgres` - Disable compilation with support for Postgres backends
++ `--disable-sqlite` - Disable compilation with support for SQLite backends
 + `--disable-java` - Disable building of Java bindings
 + `--disable-readline` - Disable compilation with support for readline library
 + `--disable-logging` - Disable logging
