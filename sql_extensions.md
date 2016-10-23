@@ -53,9 +53,11 @@ PROVENANCE AS OF TIMESTAMP '2013-12-01 08:00:00' OF (SELECT * FROM r);
 ```
 
 
-## Types of Database Operations that are Supported for Provenance Tracking
+##### Provenance for Transactions #####
 
-The examples above all compute the provenance of queries. Our system also supports provenance computation for DML statements (`UPDATE`, `DELETE`, and `INSERT`) and transactions.
+GProM also can retroactively capture the provenance of a transaction. This is currently only supported for Oracle backends and require Oracles Flashback Archive (FBA) and auditing features to be activated. Auditing is used to access the SQL statements executed by the transaction and FBA is used for time travel queries. 
+
+<!--- The examples above all compute the provenance of queries. Our system also supports provenance computation for DML statements (`UPDATE`, `DELETE`, and `INSERT`) and transactions.
 
 If the user asks for the provenance of an update, we first execute the update and then compute its provenance. For example:
 
@@ -68,25 +70,47 @@ This statement will be executed by executing the update `UPDATE R SET a = a * 2 
 ```sql
 PROVENANCE WITH ONLY UPDATED OF (UPDATE R SET a = a * 2 WHERE b = 5);
 ```
-There two ways to compute the provenance of a transaction. Either the user specifies the transaction as a sequence of SQL statements in the provenance clause or specifies the XID (transaction identifier) of a transaction that was executed at some point in the past. In both cases the user has to specify the provenance of which table modified by the transaction should be tracked. 
+--->
+To capture the provenance, you have to know the transaction XID (transaction identifier) of a transaction that was executed at some point in the past.  For instance, 
 
 ```sql
 PROVENANCE OF TRANSACTION 12345;
 ```
 
-or
+<!-- or -->
 
-```sql
-PROVENANCE OF (UPDATE R SET a = a + 2 WHERE b = 5; DELETE FROM R WHERE b > 3;);
-```
+<!-- ```sql -->
+<!-- PROVENANCE OF (UPDATE R SET a = a + 2 WHERE b = 5; DELETE FROM R WHERE b > 3;); -->
+<!-- ``` -->
 
-If no table is specified then such a statement computes the provenance of the table modified by the last statement in the transaction. If you want to compute the provenance of a different table modified by the transaction then you have to use the `WITH TABLE X` option:
+The user can also select the table modified by the transaction for which provenance should be tracked. The default is the last table updated by the transaction.
+If you want to compute the provenance of a different table modified by the transaction then you have to use the `WITH TABLE X` option:
 
 ```sql
 PROVENANCE WITH TABLE S OF (UPDATE S SET c = 14; DELETE FROM R WHERE b < 5;);
 ```
-The provenance computation for transactions also supports the `ONLY UPDATED` option.
 
+To restrict the results to rows modified by the transaction, add the `ONLY UPDATED` option:
+
+
+```sql
+PROVENANCE WITH ONLY UPDATED OF TRANSACTION 12345;
+```
+
+Furthermore, to show intermediate versions of the tracked table as seen by each update of the transaction add the `SHOW INTERMEDIATE` option:
+
+```sql
+PROVENANCE WITH SHOW INTERMEDIATE OF TRANSACTION 12345;
+```
+
+When the `STATEMENT ANNOTATIONS` option is given then additional boolean attributes are added to the schema which store for each row which of the transaction's updates did modify this row:
+
+```sql
+PROVENANCE WITH STATEMENT ANNOTATIONS OF TRANSACTION 12345;
+```
+
+
+<!---
 ## Provenance Computation Options
 
 The user can select the provenance to by using the optional  `TYPE (provenancetype)` . The default is the standard perm provenance semantics ( **PI-CS** ). For example,
@@ -94,10 +118,10 @@ The user can select the provenance to by using the optional  `TYPE (provenancety
 ```sql
 PROVENANCE TYPE COPY OF (SELECT * FROM r);
 ```
+--->
 
 
-
-# Custom Provenance Attributes and Controlling Provenance Capture
+# Custom Provenance and Controlling Provenance Capture
 
 We enable the user to choose how far to trace back provenance and to instruct our system to use certain attributes as provenance. 
 
@@ -112,8 +136,7 @@ PROVENANCE OF (
 );
 ```
 
-The query above
-
+The query above would return explain an output tuple based on the tuples from subquery `monthly` that were used to derive it.
 
 By using the `HAS PROVENANCE (attrList)` expression after a `FROM` clause item the user instructs the system to consider these attributes as the provenance of the from clause item
 
@@ -148,7 +171,7 @@ PROVENANCE OF (
 );
 ```
 
-In this example, the result we should the provenance of each tuple in the result would be paired with its provenance in the accounts table and with its provenance in the results of the subquery `sub`. Consider the following accounts table:
+In this example, each tuple in the result would be paired with its provenance in the accounts table and with its provenance in the results of the subquery `sub`. Consider the following accounts table:
 
 ```
   usr   | amount 
@@ -172,4 +195,35 @@ The result would be
           2 |          10100 | Astrid                   |                         100
           2 |          10100 | Astrid                   |                         100
           2 |          10100 | Astrid                   |                        9900
+```
+
+# Reenacting Operations
+
+GProM also supports reenactment of a list of statements provided by the user. These statements can either be executed over the current database state or over a past state (currently this is only works for Oracle backends if Oracle's time travel features are activated). For example, to get the state of relation `R` produced by the updates:
+
+```
+UPDATE R SET a = a + 2 WHERE b = 5;
+DELETE FROM R WHERE b > 3;)
+```
+
+you would have to use the reenactment request:
+
+```
+REENACT (UPDATE R SET a = a + 2 WHERE b = 5; DELETE FROM R WHERE b > 3;);
+```
+
+
+GProM also has limited support for DDL commands in reenactment, e.g.,
+
+```
+REENACT (CREATE TABLE mytab (a int, b int); INSERT INTO mytab VALUES (1,1); INSERT INTO mytab VALUES (2,3); UPDATE mytab SET a = a + 2 WHERE b = 3;);
+```
+
+would yield:
+
+```
+A|B|
+----
+1|1|
+4|3|
 ```
