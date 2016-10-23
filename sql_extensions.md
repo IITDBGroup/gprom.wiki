@@ -1,4 +1,4 @@
-# Trigger Provenance Computation
+# Triggering Provenance Capture
 
 Users can ask for the provenance of a query by using the new `PROVENANCE OF` construct. E.g.,
 
@@ -6,7 +6,7 @@ Users can ask for the provenance of a query by using the new `PROVENANCE OF` con
 PROVENANCE OF (SELECT * FROM r);
 ```
 
-Such an expression will be rewritten into a query that returns the provenance of the input query returning the original query results paired with provenance by using additional attributes to store the provenance. For example, if `SELECT * FROM r` returns
+Such an expression will be rewritten into a instrumented query that returns the provenance of the input query. The result of a query instrumented for provenance capture is the original query result paired with provenance.  Additional attributes are added to the result schema to store the provenance. For example, if `SELECT * FROM r` returns
 
 ```
  a | b | c 
@@ -22,7 +22,7 @@ Such an expression will be rewritten into a query that returns the provenance of
 then `PROVENANCE OF (SELECT * FROM r);` will return:
 
 ```
- a | b | c | prov_r_a | prov_r_b | prov_r_c 
+ a | b | c | prov_r_a         | prov_r_b         | prov_r_c 
 ---+---+---+------------------+------------------+------------------
  1 | 2 | 3 |                1 |                2 |                3
  1 | 3 | 4 |                1 |                3 |                4
@@ -33,7 +33,7 @@ then `PROVENANCE OF (SELECT * FROM r);` will return:
 ```
 
 
-A `PROVENANCE OF` query works like a normal query, e.g., it can be used as a subquery.
+A `PROVENANCE OF` request is treated as a query construct, e.g., it can be used as a subquery.
 
 ```sql
 SELECT *
@@ -41,6 +41,17 @@ FROM
     PROVENANCE OF (SELECT * FROM r) AS p
 WHERE prov_r_a = 3;
 ```
+
+# Provenance for Queries
+
+## Compute Provenance of a Query Executed in the Past
+
+Using the `AS OF` clause the user can request the provenance of a query as it would have been if the query would have been executed at some time in the past. `AS OF` can either be specified as a timestamp `TIMESTAMP '2013-12-01 08:00:00'` or using an SCN `SCN 12345`.
+
+```sql
+PROVENANCE AS OF TIMESTAMP '2013-12-01 08:00:00' OF (SELECT * FROM r);
+```
+
 
 ## Types of Database Operations that are Supported for Provenance Tracking
 
@@ -84,19 +95,13 @@ The user can select the provenance to by using the optional  `TYPE (provenancety
 PROVENANCE TYPE COPY OF (SELECT * FROM r);
 ```
 
-## Compute Provenance of a Query Executed in the Past
 
-Using the `AS OF` clause the user can request the provenance of a query as it would have been if the query would have been executed at some time in the past. `AS OF` can either be specified as a timestamp `TIMESTAMP '2013-12-01 08:00:00'` or using an SCN `SCN 12345`.
 
-```sql
-PROVENANCE AS OF TIMESTAMP '2013-12-01 08:00:00' OF (SELECT * FROM r);
-```
-
-# Custom Provenance Attributes and Tracing Provenance for Parts of a Query
+# Custom Provenance Attributes and Controlling Provenance Capture
 
 We enable the user to choose how far to trace back provenance and to instruct our system to use certain attributes as provenance. 
 
-By using the `BASERELATION` keyword after a `FROM` clause item the user instructs the system to not trace provenance into the from clause item, but instead treat it as an input relation to the query
+By using the `BASERELATION` keyword after a `FROM` clause item within a provenance statement, the user instructs the system to not trace provenance into the subquery, but instead treat it as an input relation.
 
 ```sql
 PROVENANCE OF (
@@ -106,6 +111,9 @@ PROVENANCE OF (
          GROUP BY month, creditc) BASERELATION AS monthly
 );
 ```
+
+The query above
+
 
 By using the `HAS PROVENANCE (attrList)` expression after a `FROM` clause item the user instructs the system to consider these attributes as the provenance of the from clause item
 

@@ -9,14 +9,12 @@
 
 * [Installation and Setup][installation]
 
-## gprom CLI
+## Usage ##
 
+* [Quick Tutorial][tutorial]
+* [SQL Provenance][provsql]
+* [Datalog Provenance][provdl]
 * [GProM CLI Manpage][climan]
-
-## Provenance Language Extensions ##
-
-* [SQL Extensions][provsql]
-* [Datalog][provdl]
 
 ## Research
 
@@ -27,6 +25,7 @@
 
 [home]: https://github.com/IITDBGroup/gprom/wiki/Home
 [installation]: https://github.com/IITDBGroup/gprom/wiki/installation
+[tutorial]: https://github.com/IITDBGroup/gprom/wiki/tutorial
 [provsql]: https://github.com/IITDBGroup/gprom/wiki/sql_extensions
 [provdl]: https://github.com/IITDBGroup/gprom/wiki/lang_datalog
 [climan]: https://github.com/IITDBGroup/gprom/blob/master/doc/gprom_man.md
