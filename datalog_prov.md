@@ -81,8 +81,8 @@ ANS : Q.
 Our Datalog dialect currently supports two types of provenance questions. Both ask for the game provenance rooted a particular IDB relational atom with constant values. `WHY(Q(C))` where `C` is a list of constants computes the move relation for the game provenance graph that explains why `Q(C)` is won, i.e., why `Q(C)` is in the result of the program. `WHYNOT(Q(C))` computes the move relation for the game provenance graph for why `Q(C)` is lost, i.e., why `Q(C)` is not in the result of the program. For example, the following computes why `a` is reachable in 3 hops from `a`:
 
 ```
-Thop(X,Y) :- hop(X,A), hop(A,B), hop(B,Y).
-WHY(Thop('a','a')).
+3hop(X,Y) :- hop(X,A), hop(A,B), hop(B,Y).
+WHY(3hop('a','a')).
 ```
 
 ### RPQ support ###
