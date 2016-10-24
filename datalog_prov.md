@@ -28,7 +28,7 @@ gprom-dl-prov-graph.sh "Q(X) :- R(X,Y). WHY(Q(1))." my_prov_graph -host 1.1.1.1 
 ```
 
 ## Example ##
- https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_only2hop_a_Y.pdf
+ https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_3hop_X_Y.jpg
 
 
 ## Datalog Dialect ##
