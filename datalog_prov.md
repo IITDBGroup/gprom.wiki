@@ -27,10 +27,6 @@ For example, assuming you have a relation `R(A,B)` in an Oracle database, to gen
 gprom-dl-prov-graph.sh "Q(X) :- R(X,Y). WHY(Q(1))." my_prov_graph -host 1.1.1.1 -user usr -passwd mypass -port 1521 -db orcl
 ```
 
-## Example ##
- https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_3hop_X_Y.jpg
-
-
 ## Datalog Dialect ##
 
 So far our parser and internal model supports non-recursive Datalog with negation, the ability to specify an answer relation, and constructs that ask for game provenance. A Datalog rule consists of a head (a relational atom) and a body (a list of relational and comparison atoms and is denoted as `head :- body .`. An relational atom is an identifier followed by a list of arguments in parenthesis. Arguments can be constants (string constants enclosed in `'` and numeric constants) or variables.
