@@ -4,7 +4,7 @@ This wiki is the main source of documentation for the GProM system.
 
 ## Usage
 
-If you are new to GProM, then we recommend you to have a look at the [installation guide](https://github.com/IITDBGroup/gprom/wiki/installation) and [tutorial](wiki page](https://github.com/IITDBGroup/gprom/wiki/tutorial).
+If you are new to GProM, then we recommend you to have a look at the [installation guide](https://github.com/IITDBGroup/gprom/wiki/installation) and [tutorial](https://github.com/IITDBGroup/gprom/wiki/tutorial).
 
 ## Supported Input Languages
 
