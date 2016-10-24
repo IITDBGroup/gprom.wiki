@@ -30,10 +30,10 @@ gprom-dl-prov-graph.sh "Q(X) :- R(X,Y). WHY(Q(1))." my_prov_graph -host 1.1.1.1 
 ## Examples ##
 Several example programs and provenance requests can be found in the `examples/datalogAndProvGraphs` directory. The provenance graphs produced for these examples are included in `examples/datalogAndProvGraphs/graphs`.
 
-+ Example program computing `3hop` over the relation HOP in the database 
++ Example programs computing `3hop` over the relation HOP in the database 
   * `Provenance Game` https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_3hop_a_c.dl
   * `Provenance Graph` https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_3hop_a_c.dl
-+ Graph representation over the example program
++ Graph representations over the example program
   * `Provenance Game` https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_3hop_a_c.jpg
   * `Provenance Graph` https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_3hop_a_c.jpg
 
