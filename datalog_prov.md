@@ -1,6 +1,6 @@
 # Datalog Provenance #
 
-GProM support the generation of provenance graphs that explain why a tuple exists in the result of a Datalog query respective why it is missing from the result. Several example programs, provenance requests can be found in the `examples/datalogAndProvGraphs` directory. The provenance graphs produced for these examples are included in `examples/datalogAndProvGraphs/graphs`.
+GProM support the generation of provenance graphs that explain why a tuple exists in the result of a Datalog query respective why it is missing from the result. 
 
 ## Run GProM with Datalog as a Frontend Language ##
 
@@ -26,6 +26,16 @@ For example, assuming you have a relation `R(A,B)` in an Oracle database, to gen
 ```
 gprom-dl-prov-graph.sh "Q(X) :- R(X,Y). WHY(Q(1))." my_prov_graph -host 1.1.1.1 -user usr -passwd mypass -port 1521 -db orcl
 ```
+
+## Examples ##
+Several example programs, provenance requests can be found in the `examples/datalogAndProvGraphs` directory. The provenance graphs produced for these examples are included in `examples/datalogAndProvGraphs/graphs`.
+
+For example, 
++ Request
+- https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_3hop_X_Y.dl
++ Graph
+- https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_3hop_X_Y.jpg
+
 
 ## Datalog Dialect ##
 
