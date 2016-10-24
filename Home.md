@@ -2,6 +2,10 @@
 
 This wiki is the main source of documentation for the GProM system.
 
+## Usage
+
+If you are new to GProM, then we recommend you to have a look at the [installation guide](https://github.com/IITDBGroup/gprom/wiki/installation) and [tutorial](wiki page](https://github.com/IITDBGroup/gprom/wiki/tutorial).
+
 ## Supported Input Languages
 
 Currently, GProM supports two frontend languages:
@@ -11,7 +15,7 @@ Currently, GProM supports two frontend languages:
 
 ## Supported Backends
 
-Currently, GProM fully supports Oracle and has limited support for PostgreSQL. 
+Currently, GProM fully supports Oracle and has limited support for SQLite and PostgreSQL. 
 
 ## Plugin Guide
 
