@@ -27,7 +27,6 @@ For example, assuming you have a relation `R(A,B)` in an Oracle database, to gen
 gprom-dl-prov-graph.sh "Q(X) :- R(X,Y). WHY(Q(1))." my_prov_graph -host 1.1.1.1 -user usr -passwd mypass -port 1521 -db orcl
 ```
 
-## Examples ##
 Several example programs and provenance requests can be found in the `examples/datalogAndProvGraphs` directory. The provenance graphs produced for these examples are included in `examples/datalogAndProvGraphs/graphs`.
 
 + Example programs computing `3hop` over the relation HOP in the database 
