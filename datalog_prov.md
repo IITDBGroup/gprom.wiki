@@ -12,13 +12,13 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 
 
 ## Examples for Why Provenance ##
-+ `Why` there exists what `a` can reach indirectly, but not directly, over the relation `Hop`
++ `Why` there exists what `a` can reach indirectly, but not directly
   * [only2hop(X,Y) :- hop(X,A), hop(A,Y), not hop(X,Y). WHY(only2hop('a',Y)).](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_only2hop_a_Y.dl)
 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_only2hop_a_Y.jpg" width="350">
  
 
-+ `Why` `c` can be reached within 3 hops from `a` over the relation `Hop`
++ `Why` `c` can be reached within 3 hops from `a`
   * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHY(hop3('a','c')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_3hop_a_c.dl)
 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_3hop_a_c.jpg" width="340">
@@ -32,12 +32,12 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 
 
 ## Examples for Why-Not Questions ##
-+ `Why-not` `c` can be reachable from `a` indirectly over the relation `Hop`
++ `Why-not` `c` can be reachable from `a` indirectly
   * [hop2(X,Y) :- hop(X,A), hop(A,Y). WHYNOT(hop2('c','a')).](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_whynot_2hop_c_a.dl)
 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_whynot_2hop_c_a.jpg" width="400">
 
-+ `Why-not` `c` can be reachable from `a` within 3 hops over the relation `Hop`
++ `Why-not` `c` can be reachable from `a` within 3 hops
   * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHYNOT(hop3('c','a')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_whynot_3hop_c_a.dl)
 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_whynot_3hop_c_a.jpg" width="1000">
