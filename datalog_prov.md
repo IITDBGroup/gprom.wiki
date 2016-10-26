@@ -15,7 +15,7 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_3hop_a_c.jpg" width="340">
 
 
-+ `Why` Alex Benton is connected to Paul Erdoes via a path of length 3
++ `Why` there exists what `a` is connected, but not to `c`
   * [XwithYnotZ(X,Y) :- hop(X,Y), not Q(X). Q(X) :- hop(X,'c'). WHY(XwithYnotZ('a',Y)) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_XwithYnotZ_a_Y.dl
 )
 
