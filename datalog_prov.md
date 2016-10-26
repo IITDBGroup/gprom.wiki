@@ -16,16 +16,10 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 
 
 + `Why` Alex Benton is connected to Paul Erdoes via a path of length 3
-  * [only3hop(X,Y) :- DBLP_1M(X,A), DBLP_1M(A,B), DBLP_1M(B,Y), not hop1(X), not hop2(X).](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_only3hop_AlexBenton_PaulErdoes.dl
-)
-  * [hop1(X) :- DBLP_1M(X,'Paul Erdoes).](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_only3hop_AlexBenton_PaulErdoes.dl
-)
-  * [hop2(X) :- DBLP_1M(X,A), DBLP_1M(A,'Paul Erdoes').](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_only3hop_AlexBenton_PaulErdoes.dl
-)
-  * [WHY(only3hop('Alex Benton','Paul Erdoes')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_only3hop_AlexBenton_PaulErdoes.dl
+  * [XwithYnotZ(X,Y) :- hop(X,Y), not Q(X). Q(X) :- hop(X,'c'). WHY(XwithYnotZ('a',Y)) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_XwithYnotZ_a_Y.dl
 )
 
-<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_only3hop_AlexBenton_PaulErdoes.jpg" width="3000">
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_XwithYnotZ_a_Y.jpg" width="330">
 
 
 ## Examples for Why-Not Questions ##
