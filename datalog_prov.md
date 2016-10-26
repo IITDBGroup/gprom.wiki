@@ -5,29 +5,23 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 ## Examples for Why Provenance ##
 + `Why` there exists what `a` can reach indirectly, but not directly, over the relation `HOP`
   * [only2hop(X,Y) :- hop(X,A), hop(A,Y), not hop(X,Y). WHY(only2hop('a',Y)).](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_only2hop_a_Y.dl)
-
 [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_only2hop_a_Y.jpg|alt=why(only2hop(a,Y))]]
-
   * [only2hop(X,Y) :- hop(X,A), hop(A,Y), not hop(X,Y). WHY(only2hop('a',Y)) FORMAT REDUCED_GP.] (https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_only2hop_a_Y.dl)
-
 [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_only2hop_a_Y.jpg||alt=why(only2hop(a,Y))]]
 
 
 + `Why` `c` can be reached within 3 hops from `a` over the relation `HOP`
   * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHY(hop3('a','c')).](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_3hop_a_c.dl)
-
 [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_3hop_a_c.jpg|alt=why(3hop(a,c))]]
-
   * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHY(hop3('a','c')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_3hop_a_c.dl)
-
   [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_3hop_a_c.jpg|alt=why(3hop(a,c))]]
 
 
 ## Examples for Why-Not Questions ##
 + `Why-not` `c` can be reachable from `a` indirectly over the relation `HOP`
-  * `Provenance Game` https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_whynot_2hop_c_a.dl
+  * [hop2(X,Y) :- hop(X,A), hop(A,Y). WHYNOT(hop2('c','a')).](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_whynot_2hop_c_a.dl)
 [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_whynot_2hop_c_a.jpg|alt=whynot(2hop(c,a))]]
 
 + `Why-not` `c` can be reachable from `a` within 3 hops over the relation `HOP`
-  * `Provenance Graph` https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_whynot_3hop_c_a.dl
+  * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHYNOT(hop3('c','a')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_whynot_3hop_c_a.dl)
 [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_whynot_3hop_c_a.jpg|alt=whynot(3hop(c,a))]]
