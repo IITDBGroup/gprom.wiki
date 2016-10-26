@@ -4,6 +4,11 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 
 ## Examples for Why Provenance ##
 + `Why` there exists what `a` can reach indirectly, but not directly, over the relation `HOP`
+<gallery>
+File:ProvGame_why_only2hop_a_Y.jpg|thumbtime=21|Man in suit tie and hat at 21 seconds.
+File:ProvGraph_why_only2hop_a_Y.jpg|thumbtime=0:23|Monoplane seen at 23 seconds.
+</gallery>
+
 {{multiple image
  | align = left
 
