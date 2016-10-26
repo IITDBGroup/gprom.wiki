@@ -15,7 +15,10 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 + `Why` there exists what `a` can reach indirectly, but not directly
   * [only2hop(X,Y) :- hop(X,A), hop(A,Y), not hop(X,Y). WHY(only2hop('a',Y)).](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_only2hop_a_Y.dl)
 
-<figure><img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_only2hop_a_Y.jpg" width="350"><figcaption>Provenance Game</figcaption></figure>
+<figure>
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_only2hop_a_Y.jpg" width="350">
+<figcaption>Provenance Game</figcaption>
+</figure>
  
 
 + `Why` `c` can be reached within 3 hops from `a`
