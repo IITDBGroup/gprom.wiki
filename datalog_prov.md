@@ -1,9 +1,9 @@
 # Datalog Provenance (Examples) #
 
-GProM support the generation of provenance graphs that explain why a tuple exists in the result of a Datalog query respective why it is missing from the result. (Explanations for running scripts and about Datalog are available at `lang_datalog` page https://github.com/IITDBGroup/gprom/wiki/lang_datalog). Several example programs, provenance requests (more in the `examples/datalogAndProvGraphs` directory), and the provenance graphs (more in the `examples/datalogAndProvGraphs/graphs` directory) are shown below.
+GProM support the generation of provenance graphs that explain why a tuple exists in the result of a Datalog query respective why it is missing from the result. (Explanations for running scripts and about Datalog are available at the page `lang_datalog` https://github.com/IITDBGroup/gprom/wiki/lang_datalog). Several example programs, provenance requests (more in the `examples/datalogAndProvGraphs` directory), and the provenance graphs (more in the `examples/datalogAndProvGraphs/graphs` directory) are shown below.
 
 + Example program computing why `c` can be reached within 3 hops from `a` over the relation `HOP` in the database
-  * `Provenance Game` https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_3hop_a_c.dl
+  * `Provenance Game` [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_3hop_a_c.dl]]
   * `Provenance Graph` https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_3hop_a_c.dl
 + Graph representations for the example program
   * `Provenance Game` https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_3hop_a_c.jpg
