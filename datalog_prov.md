@@ -25,7 +25,7 @@ GProM support the generation of provenance graphs that explain why a tuple exist
   * [WHY(only3hop('Alex Benton','Paul Erdoes')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_only3hop_AlexBenton_PaulErdoes.dl
 )
 
-<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_only3hop_AlexBenton_PaulErdoes.jpg" width="1000">
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_only3hop_AlexBenton_PaulErdoes.jpg" width="2000">
 
 
 ## Examples for Why-Not Questions ##
