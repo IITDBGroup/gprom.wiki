@@ -2,7 +2,7 @@
 
 GProM support the generation of provenance graphs that explain why a tuple exists in the result of a Datalog query respective why it is missing from the result. (Explanations for running scripts and about Datalog are available at the page `lang_datalog` https://github.com/IITDBGroup/gprom/wiki/lang_datalog). Several example programs, provenance requests (more in the `examples/datalogAndProvGraphs` directory), and the provenance graphs (more in the `examples/datalogAndProvGraphs/graphs` directory) are shown below.
 
-## Example 1 ##
+## Example for WHY Provenance ##
 + Why there exists what 'a' can reach indirectly, but not directly, over the relation `HOP`
   * `Provenance Game` [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_only2hop_a_Y.dl]]
 [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_only2hop_a_Y.jpg|alt=why(only2hop(a,Y))]]
