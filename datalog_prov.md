@@ -7,8 +7,7 @@ GProM support the generation of provenance graphs that explain why a tuple exist
   * `Provenance Game` [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_only2hop_a_Y.dl]]
 [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_only2hop_a_Y.jpg|alt=why(only2hop(a,Y))]]
   * `Provenance Graph` https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_only2hop_a_Y.dl
-
-[[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_only2hop_a_Y.jpg|alt=why(only2hop(a,Y))]]  [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_only2hop_a_Y.jpg||alt=why(only2hop(a,Y))]]
+[[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_only2hop_a_Y.jpg||alt=why(only2hop(a,Y))]]
 
 + `Why` `c` can be reached within 3 hops from `a` over the relation `HOP`
   * `Provenance Game` https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_3hop_a_c.dl
