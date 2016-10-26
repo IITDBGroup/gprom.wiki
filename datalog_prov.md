@@ -4,6 +4,9 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 
 ## Examples for Why Provenance ##
 + `Why` there exists what `a` can reach indirectly, but not directly, over the relation `HOP`
+![why(only2hop(a,Y))](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_only2hop_a_Y.jpg)
+
+
   * `Provenance Game` [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_only2hop_a_Y.dl]]
 [[https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_only2hop_a_Y.jpg|alt=why(only2hop(a,Y))]]
   * `Provenance Graph` https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_only2hop_a_Y.dl
