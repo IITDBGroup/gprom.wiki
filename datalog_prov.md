@@ -17,7 +17,8 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_only2hop_a_Y.jpg" width="350" align="left">
 
-The explanation is shown as provenance game on the left, which explains `c` and `a` can be together in the result, because `c` can be reached from `a` via `b` and there is no direct connection from `a` to `c`. Thus, the person claiming that the top most node is true has a winning strategy for this particular explanation as a game (more detail information about provenance game can be seen at https://books.google.com/books?hl=en&lr=&id=of-5BQAAQBAJ&oi=fnd&pg=PA382&ots=qtR8QE-oYx&sig=wTDbRejvfGBGWFlHl4UVne0f-7g#v=onepage&q&f=false).
+* The explanation is shown as provenance game on the left, which explains `c` and `a` can be together in the result, because `c` can be reached from `a` via `b` and there is no direct connection from `a` to `c`. 
+* Thus, the person claiming that the top most node is true has a winning strategy for this particular explanation as a game (more detail information about provenance game can be seen at https://books.google.com/books?hl=en&lr=&id=of-5BQAAQBAJ&oi=fnd&pg=PA382&ots=qtR8QE-oYx&sig=wTDbRejvfGBGWFlHl4UVne0f-7g#v=onepage&q&f=false).
 
 
 
