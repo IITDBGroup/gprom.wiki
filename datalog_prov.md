@@ -29,12 +29,14 @@ Thus, the person claiming that the top most node is true has a winning strategy 
 <br><br><br>
 The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation.
 
-<br><br>
+<br><br><br>
 + `Why` there exists what `a` is connected, but not to `c`
   * [XwithYnotZ(X,Y) :- hop(X,Y), not Q(X). Q(X) :- hop(X,'c'). WHY(XwithYnotZ('a',Y)) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_XwithYnotZ_a_Y.dl
 )
 
-<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_XwithYnotZ_a_Y.jpg" width="370">
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_XwithYnotZ_a_Y.jpg" width="370" align="left">
+
+The explanation is shown as provenance graph on the left which explains why `a` can be together with `a` and `b`, but not with `c` in the result. Since the query for the answer relation (XwithYnotZ) contains a sub-query (the head predicate of another Datalog query, i.e., Q), the graph has another path under Q which colored in red as the Q is negated in the body.
 
 
 ## Examples for Why-Not Questions ##
