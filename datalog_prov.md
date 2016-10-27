@@ -9,7 +9,7 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 | a | b |          
 | b | a |
 | b | c |
-<img style="float: right;" src="https://github.com/IITDBGroup/gprom/blob/master/examples/HOP.jpg" width="200">
+<img style="float:right;" src="https://github.com/IITDBGroup/gprom/blob/master/examples/HOP.jpg" width="200">
 
 
 ## Examples for Why Provenance ##
