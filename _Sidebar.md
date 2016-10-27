@@ -30,5 +30,5 @@
 [provdl]: https://github.com/IITDBGroup/gprom/wiki/lang_datalog
 [climan]: https://github.com/IITDBGroup/gprom/blob/master/doc/gprom_man.md
 [reenactment]: https://github.com/IITDBGroup/gprom/wiki/research_reenactment
-[whywhynot]: https://github.com/IITDBGroup/gprom/wiki/lang_datalog
+[whywhynot]: https://github.com/IITDBGroup/gprom/wiki/datalog_prov
 [optimization]: https://github.com/IITDBGroup/gprom/wiki/research_optimization
