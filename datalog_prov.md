@@ -29,7 +29,7 @@ Thus, the person claiming that the top most node is true has a winning strategy 
 <br><br><br>
 The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation.
 
-<br><br><br><br>
+<br><br><br>
 + `Why` there exists what `a` is connected, but not to `c`
   * [XwithYnotZ(X,Y) :- hop(X,Y), not Q(X). Q(X) :- hop(X,'c'). WHY(XwithYnotZ('a',Y)) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_XwithYnotZ_a_Y.dl
 )
