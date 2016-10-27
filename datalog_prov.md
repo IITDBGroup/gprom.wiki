@@ -6,10 +6,10 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 | From | To |
 |---|---|
 | a | a |
-| a | b |
+| a | b |          
 | b | a |
 | b | c |
-
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/HOP.jpg" width="250" align="right">
 
 ## Examples for Why Provenance ##
 + `Why` there exists what `a` can reach indirectly, but not directly
