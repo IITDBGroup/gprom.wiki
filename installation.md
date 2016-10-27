@@ -149,7 +149,7 @@ On Mac OS X you can use a package manager like `fink`, `homebrew`, or `macports`
 
 ## Install and setup SQLite (OPTIONAL)
 
-If you install with SQLite backend support, then you need to install the sqlite3 development version. Using a package manager install **sqlite3-dev**
+If you want to install with SQLite backend support, then you need to install the sqlite3 development version. Using a package manager install **sqlite3-dev**
 
 For example, on Ubuntu or Debian
 
@@ -180,7 +180,7 @@ cd $HOME/gprom
 	+ `--with-libpq=X` - set location of PostgreSQL libpq library
 	+ `--disable-oracle` - do not build with support for Oracle backends
 	+ `--disable-postgres` - do not build with support for Postgres backends
-        + `--disable-sqlite` - do not build with support for SQLite backends
+    + `--disable-sqlite` - do not build with support for SQLite backends
 
 Assuming you have installed OCILIB into `$HOME/ocilib` and OCI into `$HOME/instantclient`, you would run configure like this:
 
@@ -208,7 +208,9 @@ Now you should be able to run the GProM shell:
 gprom
 ```
 
-Run `gprom -help` to see available commandline options or have a look at the man page that describes these options in detail by running `man gprom`.
+# Next Steps
+
+Run `gprom -help` to see available commandline options or have a look at the man page that describes these options in detail by running `man gprom`. Folder `./scripts` has several convenience scripts that wrap `gprom`.
 
 # Configure Options
 
