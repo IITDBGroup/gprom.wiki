@@ -1,98 +1,59 @@
 # Datalog Provenance #
 
-GProM support the generation of provenance graphs that explain why a tuple exists in the result of a Datalog query respective why it is missing from the result. Several example programs, provenance requests can be found in the `exampleQueries/datalogAndProvGraphs` directory. The provenance graphs produced for these examples are included in `exampleQueries/datalogAndProvGraphs/graphs`.
+GProM support the generation of provenance graphs that explain why a tuple exists in the result of a Datalog query respective why it is missing from the result. Explanations for running scripts and about Datalog are available at the page `lang_datalog` (https://github.com/IITDBGroup/gprom/wiki/lang_datalog). Some example programs with provenance requests (more in the `examples/datalogAndProvGraphs` directory), and the provenance graphs (more in the `examples/datalogAndProvGraphs/graphs`) are shown below over the example relation `HOP`.
 
-## Run GProM with Datalog as a Frontend Language ##
+## Example Relation HOP ##
+| From | To |
+|---|---|
+| a | a |
+| a | b |          
+| b | a |
+| b | c |
+<img style="float:right;" src="https://github.com/IITDBGroup/gprom/blob/master/examples/HOP.jpg" width="200">
 
-The datalog parser is activated by changing the parser, analyzer, and translator plugins to `dl` using the following command line options.
+## Examples for Why Provenance ##
++ `Why` there exists what `a` can reach indirectly, but not directly
+  * [only2hop(X,Y) :- hop(X,A), hop(A,Y), not hop(X,Y). WHY(only2hop('a',Y)).](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_why_only2hop_a_Y.dl)
 
-```
-gprom -Pparser dl -Panalyzer dl -Ptranslator dl
-```
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_only2hop_a_Y.jpg" width="350" align="left">
 
-This will cause GProM to translate the input Datalog program into relational algebra (and translate this into SQL). Use `-Pexecutor run` to run the SQL code or ` -Pexecutor sql` to just print the SQL code to `stdout`.
+The explanation is shown as provenance game (explanation as a game) on the left, which explains `c` and `a` can be together in the result, because `c` can be reached from `a` via `b` and there is no direct connection from `a` to `c`. 
+Thus, the person claiming that the top most node is true has a winning strategy through the existing rule derivation and the person staying at the leaf nodes is lost (more detail information about provenance game can be seen at https://books.google.com/books?hl=en&lr=&id=of-5BQAAQBAJ&oi=fnd&pg=PA382&ots=qtR8QE-oYx&sig=wTDbRejvfGBGWFlHl4UVne0f-7g#v=onepage&q&f=false).
 
-If the program asks for provenance (see below) then the  `-Pexecutor gp` option will cause GProM to output a `.dot` script for the provenance graph. For convenience, we provide several shell scripts in the `scripts` folder that activate Datalog support:
+<br>
++ `Why` `c` can be reached within 3 hops from `a`
+  * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHY(hop3('a','c')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_3hop_a_c.dl)
 
-+ `gprom-dl.sh` - starts an interactive shell to run Datalog queries.
-+ `gprom-dl-to-dl.sh` - takes two parameters: 1) a loglevel, 2) a Datalog program with optional provenance requests. This script returns an instrumented Datalog program that computes the edge relation of the provenance graph based on the user's provenance request (if any).
-+ `gprom-dl-to-sql.sh` - takes two parameters: 1) a loglevel, 2) a Datalog program. Returns an SQL query that computes the edge relation of the provenance graph based on the user's provenance request (if any) or an SQL translation of the input program otherwise.
-+ `gprom-dl-from-file-to-sql.sh` - takes two parameters: 1) a loglevel, 2) a file storing a Datalog program. Returns an SQL query that computes the edge relation of the provenance graph based on the user's provenance request (if any) or an SQL translation of the input program otherwise.
-+ `gprom-dl-prov-graph.sh` - takes two parameters: 1) a Datalog program with a provenance request, 2) an output file name. This script generates a pdf file storing the provenance graph constructed for the user's provenance request. This requires `graphviz` to be installed.
-+ `gprom-dl-from-file-prov-graph.sh` - takes two parameters: 1) a file storing a Datalog program with a provenance request, 2) , 2) an output file name. This script generates a pdf file storing the provenance graph constructed for the user's provenance request. This requires `graphviz` to be installed.
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_3hop_a_c.jpg" width="340" align="left">
 
-For example, assuming you have a relation `R(A,B)` in an Oracle database, to generate the provenance graph for explaining why `Q(1)` is in the result of query `Q(X) :- R(X,Y).` and store the graph in `my_prov_graph.pdf` you would run: 
+<br><br><br>
+The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation.
 
-```
-gprom-dl-prov-graph.sh "Q(X) :- R(X,Y). WHY(Q(1))." my_prov_graph -host 1.1.1.1 -user usr -passwd mypass -port 1521 -db orcl
-```
+<br><br><br>
++ `Why` there exists what `a` is connected, but not to `c`
+  * [XwithYnotZ(X,Y) :- hop(X,Y), not Q(X). Q(X) :- hop(X,'c'). WHY(XwithYnotZ('a',Y)) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_XwithYnotZ_a_Y.dl
+)
 
-## Datalog Dialect ##
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_XwithYnotZ_a_Y.jpg" width="370" align="left">
 
-So far our parser and internal model supports non-recursive Datalog with negation, the ability to specify an answer relation, and constructs that ask for game provenance. A Datalog rule consists of a head (a relational atom) and a body (a list of relational and comparison atoms and is denoted as `head :- body .`. An relational atom is an identifier followed by a list of arguments in parenthesis. Arguments can be constants (string constants enclosed in `'` and numeric constants) or variables.
+<br><br><br><br>
+The explanation is shown as provenance graph on the left which explains why `a` can be together with `a` and `b`, but not with `c` in the result. Since the query for the answer relation (XwithYnotZ) contains a sub-query (the head predicate of another Datalog query, i.e., Q), the graph has another path under Q which colored in red as the Q is negated in the body.
+<br><br><br><br><br><br>
 
-A few example Datalog rules are shown below:
 
-```
-Q(X) :- R(X,Y), S(Y,Z).
-Q(X) :- R(X,Y), X < 5, X < Y.
-```
+## Examples for Why-Not Questions ##
++ `Why-not` `c` can be reachable from `a` indirectly
+  * [hop2(X,Y) :- hop(X,A), hop(A,Y). WHYNOT(hop2('c','a')).](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_whynot_2hop_c_a.dl)
 
-### Rule Safety ###
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_whynot_2hop_c_a.jpg" width="400">
 
-We require all rules to be safe:
++ `Why-not` `c` can be reachable from `a` within 3 hops
+  * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHYNOT(hop3('c','a')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_whynot_3hop_c_a.dl)
 
-* all variables in the head have to appear in a positive relational atom in the body
-* all variables in a negative relational atom in the body have to occur in at least one positive relational atom in the body
-* all variables used in a comparison atom have to occur in at least one positive relational atom in the body
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_whynot_3hop_c_a.jpg" width="1000">
 
-### Expressions in the Rule Head ###
++ `Why-not` `c` can be connected to `a`, but not with `b`
+  * [XwithYnotZ(X,Y) :- hop(X,Y), not Q(X). Q(X) :- hop(X,'a'). WHYNOT(XwithYnotZ('c','b')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_whynot_XwithYnotZ_c_b.dl
+)
 
-We allow function application, constants, and arithmetic expressions in the head of a rules. This works like projection in relational algebra. For example:
-
-```
-Q(X,3+ Y) :- R(X,Y).
-```
-
-### Datalog Programs ###
-
-A Datalog program consists of a number of rules and optionally an answer relation specification. In the translation to SQL this answer relation will be the one computed by the resulting SQL query. For example, in the following Datalog program we will compute IDB relation `Q`
-
-```
-Q(X) :- R(X,Y).
-Q2(X) :- Q(X).
-ANS : Q.
-```
-
-**Currently we do not support recursive programs**
-
-### Provenance Features ###
-
-Our Datalog dialect currently supports two types of provenance questions. Both ask for the game provenance rooted a particular IDB relational atom with constant values. `WHY(Q(C))` where `C` is a list of constants computes the move relation for the game provenance graph that explains why `Q(C)` is won, i.e., why `Q(C)` is in the result of the program. `WHYNOT(Q(C))` computes the move relation for the game provenance graph for why `Q(C)` is lost, i.e., why `Q(C)` is not in the result of the program. For example, the following computes why `a` is reachable in 3 hops from `a`:
-
-```
-Thop(X,Y) :- hop(X,A), hop(A,B), hop(B,Y).
-WHY(Thop('a','a')).
-```
-
-### RPQ support ###
-
-We support RPQ (Regular Path Queries) as a macro-like construct that is expanded into a set of Datalog rules before analyzing and translating the program. Note that some RPQ language constructs will result in recursive queries that are currently not supported by GProM. For such queries you can request GProM to return the resulting Datalog program.
-
-The new construct is `RPQ(query,resultType,edgeRelation,resultRelation)`.
-
-* `query` is an RPQ expression enclosed in single quotes `'a.b.c*'`
-* `resultType` determines what kind of results are produced:
-  * `RESULT` returns a relation with two attributes storing pairs of nodes that are connected via at least one path that matches the regular path expression
-  * `PROV` returns a relation with five attributes that stores result nodes (first two attributes) paired with edges from the input graph that lie on paths between the result nodes that match the regular path expression
-  * `SUBGRAPH` returns the subgraph induced by the regular path expression, i.e., the subgraph of the input graph limited to edges that lie on paths matched by the regular path expression.
-* `edgeRelation` the relation with stores the input graph, i.e., labelled edges as tuples `(inNode,label,outNode)`
-* `resultRelation` the storing the query results
-
-for example to find all nodes that are reachable from node 'n1' with a path `a.b.`:
-
-```
-RPQ('a.b',RESULT,e,RP).
-Q(Y) :- RP(X,Y), X = 'n1'.
-```
-
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_whynot_XwithYnotZ_c_b.jpg" width="230">
