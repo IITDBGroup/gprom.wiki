@@ -21,6 +21,8 @@ The explanation is shown as provenance game on the left, which explains `c` and 
 
 
 
+
+
 + `Why` `c` can be reached within 3 hops from `a`
   * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHY(hop3('a','c')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_3hop_a_c.dl)
 
