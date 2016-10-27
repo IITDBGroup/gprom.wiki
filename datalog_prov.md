@@ -27,7 +27,7 @@ Thus, the person claiming that the top most node is true has a winning strategy 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_3hop_a_c.jpg" width="340" align="left">
 
 <br><br><br>
-The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via successful rule derivation.
+The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation.
 
 <br><br><br><br>
 + `Why` there exists what `a` is connected, but not to `c`
