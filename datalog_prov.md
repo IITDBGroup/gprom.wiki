@@ -20,6 +20,7 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 The explanation is shown as provenance game (explanation as a game) on the left, which explains `c` and `a` can be together in the result, because `c` can be reached from `a` via `b` and there is no direct connection from `a` to `c`. 
 Thus, the person claiming that the top most node is true has a winning strategy through the existing rule derivation and the person staying at the leaf nodes is lost (more detail information about provenance game can be seen at https://books.google.com/books?hl=en&lr=&id=of-5BQAAQBAJ&oi=fnd&pg=PA382&ots=qtR8QE-oYx&sig=wTDbRejvfGBGWFlHl4UVne0f-7g#v=onepage&q&f=false).
 
+<br>
 + `Why` `c` can be reached within 3 hops from `a`
   * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHY(hop3('a','c')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_3hop_a_c.dl)
 
@@ -28,7 +29,7 @@ Thus, the person claiming that the top most node is true has a winning strategy 
 <br><br><br>
 The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation.
 
-<br><br><br>
+<br><br>
 + `Why` there exists what `a` is connected, but not to `c`
   * [XwithYnotZ(X,Y) :- hop(X,Y), not Q(X). Q(X) :- hop(X,'c'). WHY(XwithYnotZ('a',Y)) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_XwithYnotZ_a_Y.dl
 )
