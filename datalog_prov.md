@@ -60,7 +60,7 @@ The provenance game shown on the left explains why `a` cannot be reached from `c
 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_whynot_3hop_c_a.jpg" width="1000">
 
-The explanation represented as a provenance graph above justifies the query evaluation, i.e., why `c` cannot reach `a` within 3 hops. All the failed derivations are part of the graph and nodes are colored in red as failed. For example, the very first rule derivation from the left shows it is the one way to be failed since there do not exist tuples `(c,b)` and `(b,b)` (but a tuple `(b,a)` exists so that it cannot be part of the graph).
+The explanation represented as a provenance graph above justifies the query evaluation, i.e., why `c` cannot reach `a` within 3 hops. All the failed derivations are part of the graph and nodes are colored in red as failed. For example, the very first rule derivation from the left shows it is one of the ways to be failed since there do not exist tuples `(c,b)` and `(b,b)` (but a tuple `(b,a)` exists so that it cannot be part of the graph).
 
 
 + `Why-not` `c` can be paired with `a`, but not be with `b`
