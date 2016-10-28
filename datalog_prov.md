@@ -4,7 +4,8 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 
 
 ## Graph Types ##
-* Provenance Graph
+* `Provenance Graph`
+
 There are three types of graph nodes: rule nodes (boxes labeled with a rule identifier and the constant arguments of a rule derivation), goal nodes (rounded boxes labeled with a rule identifier and the goal’s position in the rule’s body), and tuple nodes (ovals). In these provenance graphs, nodes are either colored as green (successful/existing) or red (failed/missing).
 
 
