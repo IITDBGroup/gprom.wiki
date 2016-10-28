@@ -60,11 +60,13 @@ The provenance game shown on the left explains why `a` cannot be reached from `c
 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_whynot_3hop_c_a.jpg" width="1000">
 
-The explanation represented as a provenance graph above justifies the query evaluation, i.e., why `c` cannot be together with `a` in the result. All the failed derivations are part of the graph and nodes are colored in red. For example, the very first rule derivation from the left shows it is the one way to be failed since there do not exist tuples `(c,b), (b,b)` (but a tuple `(b,a)` exists so that it cannot be part of the graph).
+The explanation represented as a provenance graph above justifies the query evaluation, i.e., why `c` cannot be together with `a` in the result. All the failed derivations are part of the graph and nodes are colored in red. For example, the very first rule derivation from the left shows it is the one way to be failed since there do not exist tuples `(c,b)` and `(b,b)` (but a tuple `(b,a)` exists so that it cannot be part of the graph).
 
 
 + `Why-not` `c` can be connected to `a`, but not with `b`
   * [XwithYnotZ(X,Y) :- hop(X,Y), not Q(X). Q(X) :- hop(X,'a'). WHYNOT(XwithYnotZ('c','b')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_whynot_XwithYnotZ_c_b.dl
 )
 
-<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_whynot_XwithYnotZ_c_b.jpg" width="230">
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_whynot_XwithYnotZ_c_b.jpg" width="230" align="left">
+
+The provenance graph on the left explains `c` cannot be paired with `b` in the result if `c` does not have a connection with `a`. Only one path is shown, because there is no tuple `(c,b)` in the database so as failed rule derivation in red (the negated goal cannot be part of the explanation since it is successful as no tuple `(c,a)` exists in the database).
