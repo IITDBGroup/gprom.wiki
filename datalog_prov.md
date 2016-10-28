@@ -2,6 +2,12 @@
 
 GProM support the generation of provenance graphs that explain why a tuple exists in the result of a Datalog query respective why it is missing from the result. Explanations for running scripts and about Datalog are available at the page `lang_datalog` (https://github.com/IITDBGroup/gprom/wiki/lang_datalog). Some example programs with provenance requests (more in the `examples/datalogAndProvGraphs` directory), and the provenance graphs (more in the `examples/datalogAndProvGraphs/graphs`) are shown below over the example relation `HOP`.
 
+
+## Graph Types ##
+* Provenance Graph
+There are three types of graph nodes: rule nodes (boxes labeled with a rule identifier and the constant arguments of a rule derivation), goal nodes (rounded boxes labeled with a rule identifier and the goal’s position in the rule’s body), and tuple nodes (ovals). In these provenance graphs, nodes are either colored as green (successful/existing) or red (failed/missing).
+
+
 ## Example Relation HOP ##
 <img style="float: left;" src="https://github.com/IITDBGroup/gprom/blob/master/examples/HOP_Table.jpg" width="125">
 <img style="float: right;" src="https://github.com/IITDBGroup/gprom/blob/master/examples/HOP.jpg" width="200">
