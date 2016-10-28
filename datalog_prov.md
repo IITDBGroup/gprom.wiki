@@ -29,11 +29,11 @@ The explanation is shown as a provenance game (explanation as a game) on the lef
 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_3hop_a_c.jpg" width="340" align="left">
 
-<br><br><br>
-The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation. Every node in the graph is in green, because only successful derivation exists and tuples to explain this derivation (the leaf nodes with `(a,a)`, `(a,b)`, and `(b,c)`) is in the database.
 <br><br>
+The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation. Every node in the graph is in green, because only successful derivation exists and tuples to explain this derivation (the leaf nodes with `(a,a)`, `(a,b)`, and `(b,c)`) is in the database.
+<br><br><br>
 
-+ `Why` there exists what `a` is connected, but not to `c`
++ `Why` there exists what `a` can be paired with, but not with `c`
   * [XwithYnotZ(X,Y) :- hop(X,Y), not Q(X). Q(X) :- hop(X,'c'). WHY(XwithYnotZ('a',Y)) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_XwithYnotZ_a_Y.dl
 )
 
@@ -63,7 +63,7 @@ The provenance game shown on the left explains why `a` cannot be reached from `c
 The explanation represented as a provenance graph above justifies the query evaluation, i.e., why `c` cannot be together with `a` in the result. All the failed derivations are part of the graph and nodes are colored in red. For example, the very first rule derivation from the left shows it is the one way to be failed since there do not exist tuples `(c,b)` and `(b,b)` (but a tuple `(b,a)` exists so that it cannot be part of the graph).
 
 
-+ `Why-not` `c` can be connected to `a`, but not with `b`
++ `Why-not` `c` can be paired with `a`, but not be with `b`
   * [XwithYnotZ(X,Y) :- hop(X,Y), not Q(X). Q(X) :- hop(X,'a'). WHYNOT(XwithYnotZ('c','b')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_whynot_XwithYnotZ_c_b.dl
 )
 
