@@ -30,7 +30,7 @@ The explanation is shown as a provenance game (explanation as a game) on the lef
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_3hop_a_c.jpg" width="340" align="left">
 
 <br><br><br>
-The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation. Every node in the graph is in green, because only successful derivation exists and tuples to explain this derivation is in the database.
+The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation. Every node in the graph is in green, because only successful derivation exists and tuples to explain this derivation (e.g., `(a,a)`, `(a,b)`, and `(b,c)`) is in the database.
 
 <br><br><br>
 + `Why` there exists what `a` is connected, but not to `c`
