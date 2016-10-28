@@ -48,7 +48,12 @@ The explanation is shown as provenance graph on the left which explains why `a` 
 + `Why-not` `c` can be reachable from `a` indirectly
   * [hop2(X,Y) :- hop(X,A), hop(A,Y). WHYNOT(hop2('c','a')).](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGame_whynot_2hop_c_a.dl)
 
-<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_whynot_2hop_c_a.jpg" width="400">
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_whynot_2hop_c_a.jpg" width="400" align="left">
+
+<br><br><br>
+The provenance game shown on the left explains why `a` cannot be reached from `c` within 2 hops, because no successful derivation exists through any of values `a, b, and c`. Thus, the person claiming this at the top most node would win the game over this query evaluation.
+<br><br><br>
+
 
 + `Why-not` `c` can be reachable from `a` within 3 hops
   * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHYNOT(hop3('c','a')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_whynot_3hop_c_a.dl)
