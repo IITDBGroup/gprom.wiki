@@ -22,17 +22,17 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 
 <br><br>
 The explanation is shown as a provenance game (explanation as a game) on the left, which explains `c` can be reachable from `a` indirectly, but not directly. The person claiming this (the top most node) has a winning strategy through a successful rule derivation (`b` allows both paths on the left and right side in the graph as corresponding tuples `(a,b)` and `(b,c)` exist in the database) and a sub-explanation for no direct connection from `a` to `c` (a path in the middle). 
-
 <br><br>
+
 + `Why` `c` can be reached within 3 hops from `a`
   * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHY(hop3('a','c')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_3hop_a_c.dl)
 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_3hop_a_c.jpg" width="340" align="left">
 
 <br><br><br>
-The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation. Every node in the graph is in green, because only successful derivation exists and tuples to explain this derivation (e.g., `(a,a)`, `(a,b)`, and `(b,c)`) is in the database.
+The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation. Every node in the graph is in green, because only successful derivation exists and tuples to explain this derivation (the leaf nodes with `(a,a)`, `(a,b)`, and `(b,c)`) is in the database.
+<br><br>
 
-<br><br><br>
 + `Why` there exists what `a` is connected, but not to `c`
   * [XwithYnotZ(X,Y) :- hop(X,Y), not Q(X). Q(X) :- hop(X,'c'). WHY(XwithYnotZ('a',Y)) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_XwithYnotZ_a_Y.dl
 )
