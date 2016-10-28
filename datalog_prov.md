@@ -4,8 +4,9 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 
 
 ## Graph Types ##
+* `Provenance Game`
+The evaluation of a given query (input program) P over an instance I as a 2-player game in a way that resembles SLD(NF) resolution. If the position (a node in the game graph) corresponding to a tuple t is won (the player starting in this position has a winning strategy), then t ∈ P (I) and if the position is lost, then t ∈ P (I). By virtue of supporting negation, provenance games can uniformly answer why and why-not questions for queries with negation.
 * `Provenance Graph`
-
 There are three types of graph nodes: rule nodes (boxes labeled with a rule identifier and the constant arguments of a rule derivation), goal nodes (rounded boxes labeled with a rule identifier and the goal’s position in the rule’s body), and tuple nodes (ovals). In these provenance graphs, nodes are either colored as green (successful/existing) or red (failed/missing).
 
 
