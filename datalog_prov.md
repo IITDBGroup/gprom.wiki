@@ -52,7 +52,7 @@ The explanation is shown as provenance graph on the left which explains why `a` 
 
 <br><br><br><br>
 The provenance game shown on the left explains why `a` cannot be reached from `c` within 2 hops. The game presents no successful derivation exists through any of values `a, b, and c`. Thus, the person claiming this at the top most node would win the game over this query evaluation.
-<br><br><br><br>
+<br><br><br><br><br>
 
 
 + `Why-not` `c` can be reachable from `a` within 3 hops
