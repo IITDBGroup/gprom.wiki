@@ -69,4 +69,5 @@ The explanation represented as a provenance graph above justifies the query eval
 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_whynot_XwithYnotZ_c_b.jpg" width="230" align="left">
 
+<br><br><br>
 The provenance graph on the left explains `c` cannot be paired with `b` in the result if `c` does not have a connection with `a`. Only one path is shown, because there is no tuple `(c,b)` in the database so as failed rule derivation in red (the negated goal cannot be part of the explanation since it is successful as no tuple `(c,a)` exists in the database).
