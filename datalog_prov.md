@@ -39,7 +39,7 @@ The provenance graph on the left is the explanation for the input program, i.e.,
 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_XwithYnotZ_a_Y.jpg" width="370" align="left">
 
-<br><br><br>
+<br><br><br><br>
 The explanation is shown as provenance graph on the left which explains why `a` can be together with `a` and `b`, but not with `c` in the result. Since the query for the answer relation of provenance question (XwithYnotZ) contains a sub-query (the head predicate of another Datalog query, i.e., *Q*), the graph has another derivation under Q which explains why there is no connection from `a` to `c` (colored in red as no tuple `(a,c)` exists).
 <br><br><br><br>
 
