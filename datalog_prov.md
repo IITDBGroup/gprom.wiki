@@ -4,7 +4,7 @@ GProM support the generation of provenance graphs that explain why a tuple exist
 
 ## Example Relation HOP ##
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/HOP_Table.jpg" width="120" align="left">
-<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/HOP.jpg" width="100" align="right">
+<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/HOP.jpg" width="200" align="right">
 
 <br><br><br><br><br><br><br><br><br>
 ## Examples for Why Provenance ##
