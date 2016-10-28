@@ -30,7 +30,7 @@ The explanation is shown as a provenance game (explanation as a game) on the lef
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_3hop_a_c.jpg" width="340" align="left">
 
 <br><br><br>
-The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation.
+The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation. Every node in the graph is in green, because only successful derivation exists and tuples to explain this derivation is in the database.
 
 <br><br><br>
 + `Why` there exists what `a` is connected, but not to `c`
@@ -55,10 +55,13 @@ The provenance game shown on the left explains why `a` cannot be reached from `c
 <br><br><br><br><br>
 
 
-+ `Why-not` `c` can be reachable from `a` within 3 hops
++ `Why-not` `c` can reach `a` within 3 hops
   * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHYNOT(hop3('c','a')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_whynot_3hop_c_a.dl)
 
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_whynot_3hop_c_a.jpg" width="1000">
+
+The explanation represented as a provenance graph justifies the query evaluation, i.e., why `c` cannot be together with `a` in the result. All the failed derivations are part of the graph and nodes are colored in red.
+
 
 + `Why-not` `c` can be connected to `a`, but not with `b`
   * [XwithYnotZ(X,Y) :- hop(X,Y), not Q(X). Q(X) :- hop(X,'a'). WHYNOT(XwithYnotZ('c','b')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_whynot_XwithYnotZ_c_b.dl
