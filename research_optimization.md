@@ -82,7 +82,7 @@ Result:
 
 **pullup\_prov\_projections** - The provenance instrumentation used by GProM duplicates attributes of input tables using projection and propagates them to produce results annotated with provenance. This optimization tries to pull up such projections to delay the increase of schema sized caused by duplicating attributes.   
 
-### [Cost-based optimization options]
+## Cost-based Optimization
 
 The following options control the behavior of GProM’s cost-based optimizer:
 
