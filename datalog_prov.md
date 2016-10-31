@@ -1,6 +1,6 @@
 # Datalog Provenance #
 
-GProM supports the generation of provenance graphs that explain why a tuple exists in the result of a Datalog query respective why it is missing from the result. Explanations for Datalog and how to run scripts are available at the page `lang_datalog` (https://github.com/IITDBGroup/gprom/wiki/lang_datalog). Some example programs with provenance requests (more in the `examples/datalogAndProvGraphs` directory), and corresponding provenance graphs (more in the `examples/datalogAndProvGraphs/graphs`) are shown below over the example relation `HOP`.
+GProM supports the generation of provenance graphs that explain why a tuple exists in the result of a Datalog query respective why it is missing from the result. Explanations for Datalog and how to run scripts are available at the `lang_datalog` page (https://github.com/IITDBGroup/gprom/wiki/lang_datalog). In the following, we show some example programs with provenance requests (more in the `examples/datalogAndProvGraphs` directory), and corresponding provenance graphs (more in the `examples/datalogAndProvGraphs/graphs`) over the example relation `HOP`.
 
 
 ## Graph Types ##
