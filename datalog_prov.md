@@ -22,7 +22,7 @@ GProM supports the generation of provenance graphs that explain why a tuple exis
 
 <br><br>
 The explanation is shown as a provenance game on the left, which explains `c` can be reachable from `a` indirectly, but not directly. The person claiming this (the top most node) has a winning strategy through a successful rule derivation, e.g., `b` allows both first goal (first derivation from the right side in the graph) and second goal (first one from the left) are successful as corresponding tuples `(a,b)` and `(b,c)` exist in the database. The third goal in the example program is also successful since no direct connection from `a` to `c` (the one in the middle) exists in the database. 
-<br><br><br>
+<br><br>
 
 + `Why` `c` can be reached within 3 hops from `a`
   * [hop3(X,Y) :- hop(X,A), hop(A,B), hop(B,Y). WHY(hop3('a','c')) FORMAT REDUCED_GP.](https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/ProvGraph_why_3hop_a_c.dl)
@@ -30,7 +30,7 @@ The explanation is shown as a provenance game on the left, which explains `c` ca
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGraph_why_3hop_a_c.jpg" width="340" align="left">
 
 <br><br>
-The provenance graph on the left is the explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values via a successful rule derivation. Every node in the graph is in green, because only successful derivation exists and tuples to explain this derivation (the leaf nodes with `(a,a)`, `(a,b)`, and `(b,c)`) is in the database.
+The provenance graph on the left is shown as an explanation for the input program, i.e., `c` can be reached from `a` through `a` (self-loop) and `b` as 2 intermediate values. Every node in the graph is in green, because only a successful derivation exists and tuples to explain this derivation (the leaf nodes with `(a,a)`, `(a,b)`, and `(b,c)`) is in the database.
 <br><br><br>
 
 + `Why` there exists what `a` can be paired with, but not with `c`
