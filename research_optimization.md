@@ -29,3 +29,8 @@ Query:
      "SELECT * FROM R,(SELECT * FROM S WHERE C=5) sub WHERE A=C AND B=D"
 
 Result:
+
+<img style="float: left;" src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/select_move_around_bef.png" width="125">
+
+<img style="float: right;" src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/select_move_around_aft.png" width="125">
+
