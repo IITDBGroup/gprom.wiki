@@ -54,9 +54,9 @@ Result:
              </td>
         </tr>
         <tr>
-           <td>Before Optimizer</td>
+           <td>Before Optimization</td>
            <td> </td>
-           <td>After Optimizer</td>
+           <td>After Optimization</td>
         </tr>
     </table>
 </div>
