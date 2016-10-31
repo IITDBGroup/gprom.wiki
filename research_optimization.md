@@ -2,10 +2,10 @@
 
 GProM supports **Heuristic** and **Cost-based** optimization for provenance computation. Heuristic optimization applies relational algebra equivalences technique to speed up provenance computations by rewriting a query into an equivalent one which with the expectation to have a lower cost. Cost-base optimization chooses between alternative options for instrumenting a query for provenance capture and controls the application of some of the algebraic equivalence rules we support.
 
-**-heuristic\_opt**   
++ `--heuristic\_opt`   
 Apply heuristic application of relational algebra optimization rules. Default value: *FALSE*.
 
-**-cbo**   
++ `--cbo`   
 Apply cost-based optimization. Default value: *FALSE*.
 
 ## Heuristic Optimization
