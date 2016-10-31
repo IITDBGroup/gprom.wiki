@@ -29,9 +29,11 @@ Activate optimization option. Most options correspond to equivalence preserving 
 
 ### Detail of each rule
 * Selection Move Around
+
 This optimization applies standard selection move-around techniques.For example, in `JOIN(A=B)(SELECTION(A=5)(R), S)` if schemas are `R(A)` and `S(B)` then we can pull-up `SELECTION(A=5)` through the join to get `SELECTION(A=5)(JOIN(A=B)(SELECTION(A=5)(R), S))`, then based on the equivalence `A=B` enforced by the join add the predicate `B=5` to get `SELECTION(A=5 AND B=5)(JOIN(A=B)(SELECTION(A=5)(R), S))` and then push down `B=5` into the right input of the join to get `SELECTION(A=5 AND B=5)(JOIN(A=B)(SELECTION(A=5)(R), SELECTION(B=5)(S)))`. Finally we remove the redundant predicate  `SELECTION(A=5 AND B=5)` to get `JOIN(A=B)(SELECTION(A=5)(R), SELECTION(B=5)(S))`
 
-*Example (#toc)
+* Example
+
 Query:
 
      "SELECT * FROM R,(SELECT * FROM S WHERE C=5) sub WHERE A=C"
