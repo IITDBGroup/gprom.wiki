@@ -26,8 +26,7 @@ Activate optimization option. Most options correspond to equivalence preserving 
 + `-optimization.push_selections_through_joins`
 + `-optimization.selection_move_around`
 
-## Example
-Following we provide several examples to show the difference before and after applying each rules.
+Following we provide the detail of each rules.
 
 ### Selection Move Around
 
