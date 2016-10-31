@@ -10,7 +10,7 @@ Apply cost-based optimization. Default value: *FALSE*.
 
 ## Heuristic Optimization
 
-**-optimization.*optimization\_option***   
++ `-optimization.*optimization_option`  
 Activate optimization option. Most options correspond to equivalence preserving relational algebra transformations. -optimization.*optimization\_option* activates the option. To deactivate an option use -optimization.*optimization\_option* *FALSE*. For example, **-optimization.merge\_operators** activates a rule that merges adjacent selections and projections in a query.
 
 + `-optimization.push_selections`
