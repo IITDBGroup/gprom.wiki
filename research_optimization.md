@@ -6,8 +6,8 @@ GProM supports **Heuristic** and **Cost-based** optimization for provenance comp
 
 We implement a set of provenance specific rules, you can apply them by adding following options.
 
--optimization.push_selections
--optimization.merge_operators
+    -optimization.push_selections
+     -optimization.merge_operators
 -optimization.factor_proj_attr_in_expr
 -optimization.materialize_merge_unsafe_proj
 -optimization.remove_redundant_projections
