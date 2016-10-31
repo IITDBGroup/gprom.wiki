@@ -32,7 +32,9 @@ Activate optimization option. Most options correspond to equivalence preserving 
 
 This optimization applies standard selection move-around techniques.For example, in `JOIN(A=B)(SELECTION(A=5)(R), S)` if schemas are `R(A)` and `S(B)` then we can pull-up `SELECTION(A=5)` through the join to get `SELECTION(A=5)(JOIN(A=B)(SELECTION(A=5)(R), S))`, then based on the equivalence `A=B` enforced by the join add the predicate `B=5` to get `SELECTION(A=5 AND B=5)(JOIN(A=B)(SELECTION(A=5)(R), S))` and then push down `B=5` into the right input of the join to get `SELECTION(A=5 AND B=5)(JOIN(A=B)(SELECTION(A=5)(R), SELECTION(B=5)(S)))`. Finally we remove the redundant predicate  `SELECTION(A=5 AND B=5)` to get `JOIN(A=B)(SELECTION(A=5)(R), SELECTION(B=5)(S))`.
 
-* Example
+
+***
+**Example**
 
 Query:
 
@@ -60,6 +62,38 @@ Result:
         </tr>
     </table>
 </div>
+***
 
+**merge\_ops** - merge adjacent projection and selection operators. Selections will always be merged. However, merging projections can lead to an explosion of projection expression size. We actively check for such cases and avoid merging if this would increase the expression size dramatically. For example, consider a projection **A + A AS B** followed by a projection **B + B AS C**. Merging these two projections would result in the projection expression **A + A + A + A AS C** which has double the number of **A** references as the original projection. This optimization is important when computing transaction provenance. For a thorough explanation see the publications referenced on the GProM webpage.   
 
+**factor\_attrs** - try to factor attributes in projection expressions to reduce the number of references to attributes. We currently support addition and multiplication expressions in **CASE** constructs. For example, **CASE WHEN *cond **THEN A + 2 ELSE A END AS A***** can be refactored into **A + CASE WHEN *cond **THEN 2 ELSE 0 END AS A***** to reduce the number of references to attribute **A** from 2 to 1.   
+
+**materialize\_unsafe\_proj** - Force the backend database to materialize projections that could lead to uncontrolled expression growth if they would be merged with adjacent projections (as explained above for **merge\_ops**).   
+
+**remove\_redundant\_projections** - Removes projections that are unnecessary from a query, e.g., a projection on **A, B** over a table **R(A,B)** is redundant and should be removed to simplify the query.   
+
+**remove\_redundant\_duplicate\_removals** - Removes duplicate removal operators if the application of duplicate removal has no effect on the query result. We check for two cases here: 1) if the input relation has at least one candidate key, then there are no duplicates and the operator has no effect and 2) if the result of the duplicate removal is later subjected to duplicate removal by a downstream operator and none of the operators on the path to this downstream operator are sensitive to the number of duplicates then the operator can be safely removed.   
+
+**remove\_redundant\_window\_operators** - Remove window operators (corresponding to SQL **OVER** clause expressions) which produce an output that is not used by any downstream operators.   
+
+**remove\_unnecessary\_columns** - Based on an analysis of which columns of the relation produced by an operator are used by downstream operators, we add additional projections to remove unused columns.   
+
+**pullup\_duplicate\_removals** - This optimization tries to pull up duplicate removal operators.   
+
+**pullup\_prov\_projections** - The provenance instrumentation used by GProM duplicates attributes of input tables using projection and propagates them to produce results annotated with provenance. This optimization tries to pull up such projections to delay the increase of schema sized caused by duplicating attributes.   
+
+### [Cost-based optimization options]
+
+The following options control the behavior of GProM’s cost-based optimizer:
+
+**-cbo\_choice\_point\_remove\_duplicate\_removal** - makes a cost-based choice of whether to remove a duplicate removal operator when possible   
+
+**-cbo\_max\_considered\_plans** *num\_plans* - stop cost-based optimization after *num\_plans* have been considered.   
+
+**-cbo\_sim\_ann\_const** *c* - Set the constant *c* used by the simulated annealing search strategy to calculate ap, e.g., c = 10, 20, 50 or 100   
+
+**-cbo\_sim\_ann\_cooldown\_rate** -   
+Set the cooling down rate used by simulated annealing. Value has to be between 0.1 and 0.9.
+
+**-cbo\_num\_heuristic\_opt\_iterations** *num\_iter* - Apply each heuristic optimization rule *num\_iter* times.   
 
