@@ -26,7 +26,7 @@ Following we provide several examples to show the difference before and after ap
 
 Query:
 
-     "SELECT * FROM R,(SELECT * FROM S WHERE C=5) sub WHERE A=C AND B=D"
+     "SELECT * FROM R,(SELECT * FROM S WHERE C=5) sub WHERE A=C"
 
 Result:
 
