@@ -30,10 +30,26 @@ Query:
 
 Result:
 
-<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/select_move_around_bef.png" width="125" align="left">
+<div id="image-table">
+    <table align="center">
+        <tr>
+            <td style="padding:5px">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/select_move_around_bef.png" width="125">
+            </td>
+            <td style="padding:5px">
+             ---->
+            </td>
+            <td style="padding:5px">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/select_move_around_aft.png" width="125">
+             </td>
+        </tr>
+        <tr>
+           <td>Before Optimizer</td>
+           <td> </td>
+           <td>After Optimizer</td>
+        </tr>
+    </table>
+</div>
 
 
-                              
-
-<img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/select_move_around_aft.png" width="125" >
 
