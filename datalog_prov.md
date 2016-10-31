@@ -21,7 +21,7 @@ GProM supports the generation of provenance graphs that explain why a tuple exis
 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/datalogAndProvGraphs/graphs/ProvGame_why_only2hop_a_Y.jpg" width="350" align="left">
 
 <br><br>
-The explanation is shown as a provenance game (explanation as a game) on the left, which explains `c` can be reachable from `a` indirectly, but not directly. The person claiming this (the top most node) has a winning strategy through a successful rule derivation (`b` allows both paths on the left and right side in the graph as corresponding tuples `(a,b)` and `(b,c)` exist in the database) and a sub-explanation for no direct connection from `a` to `c` (a path in the middle). 
+The explanation is shown as a provenance game on the left, which explains `c` can be reachable from `a` indirectly, but not directly. The person claiming this (the top most node) has a winning strategy through a successful rule derivation, e.g., `b` allows both first goal (first derivation from the right side in the graph) and second goal (first one from the left) are successful as corresponding tuples `(a,b)` and `(b,c)` exist in the database. The third goal in the example program is also successful since no direct connection from `a` to `c` (the one in the middle) exists in the database. 
 <br><br><br>
 
 + `Why` `c` can be reached within 3 hops from `a`
