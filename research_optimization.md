@@ -7,17 +7,25 @@ GProM supports **Heuristic** and **Cost-based** optimization for provenance comp
 We implement a set of provenance specific rules, you can apply them by adding following options.
 
     -optimization.push_selections
-     -optimization.merge_operators
--optimization.factor_proj_attr_in_expr
--optimization.materialize_merge_unsafe_proj
--optimization.remove_redundant_projections
--optimization.remove_redundant_duplicate_operator
--optimization.remove_unnecessary_window_operators
--optimization.remove_unnecessary_columns	
--optimization.pull_up_deplicate_remove_operators	
--optimization.pulling_up_provenance_proj
--optimization.push_selections_through_joins	
--optimization.selection_move_around
+    -optimization.merge_operators
+    -optimization.factor_proj_attr_in_expr
+    -optimization.materialize_merge_unsafe_proj
+    -optimization.remove_redundant_projections
+    -optimization.remove_redundant_duplicate_operator
+    -optimization.remove_unnecessary_window_operators
+    -optimization.remove_unnecessary_columns	
+    -optimization.pull_up_deplicate_remove_operators	
+    -optimization.pulling_up_provenance_proj
+    -optimization.push_selections_through_joins	
+    -optimization.selection_move_around
 
+## Example
 Following we provide several examples to show the difference before and after applying each rules.
 
+### Selection Move Around
+
+Query:
+
+     "SELECT * FROM R,(SELECT * FROM S WHERE C=5) sub WHERE A=C AND B=D"
+
+Result:
