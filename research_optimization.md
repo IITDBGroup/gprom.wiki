@@ -45,20 +45,20 @@ Result:
 <div id="image-table">
     <table align="center">
         <tr>
-            <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/select_move_around_bef.png" width="125">
+            <td align="center">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/select_move_around_bef.png" width="100">
             </td>
-            <td style="padding:5px">
+            <td>
              ---->
             </td>
-            <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/select_move_around_aft.png" width="125">
+            <td align="center">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/select_move_around_aft.png" width="100">
              </td>
         </tr>
         <tr>
-           <td>Before Optimization</td>
+           <td align="center">Before Optimization</td>
            <td> </td>
-           <td>After Optimization</td>
+           <td align="center">After Optimization</td>
         </tr>
     </table>
 </div>
@@ -82,27 +82,27 @@ Result:
     <table align="center">
         <tr>
             <td align="center">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_bef.png" width="55">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_bef.png" width="40">
             </td>
             <td width="10%">
              ---->
             </td>
             <td align="center">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set.png" width="55">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set.png" width="40">
              </td>
             <td width="10%">
              ---->
             </td>
             <td align="center">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set_key.png" width="55" >
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set_key.png" width="40" >
              </td>
         </tr>
         <tr>
-           <td>Before Optimization</td>
+           <td align="center">Before Optimization</td>
            <td> </td>
-           <td>After Optimization By Set</td>
+           <td align="center">After Optimization By Set</td>
            <td> </td>
-           <td>After Optimization By Key</td>
+           <td align="center">After Optimization By Key</td>
         </tr>
     </table>
 </div>
@@ -125,19 +125,19 @@ Result:
     <table align="center">
         <tr>
             <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/pullup_p_bef.png" width="185">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/pullup_p_bef.png" width="195">
             </td>
-            <td style="padding:5px">
+            <td>
              ---->
             </td>
-            <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/pullup_p_aft.png" width="185">
+            <td>
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/pullup_p_aft.png" width="195">
              </td>
         </tr>
         <tr>
-           <td>Before Optimization</td>
+           <td align="center">Before Optimization</td>
            <td> </td>
-           <td>After Optimization</td>
+           <td align="center">After Optimization</td>
         </tr>
     </table>
 </div>
