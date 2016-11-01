@@ -64,31 +64,82 @@ Result:
 </div>
 ***
 
+
+**Remove Redundant Duplicate Operators**
+
+***
+**Example**
+
+Query:
+
+     "SELECT DISTINCT A,B FROM (SELECT DISTINCT A,B FROM R) sub"
+
+Result:
+
+<div id="image-table">
+    <table align="center">
+        <tr>
+            <td style="padding:5px">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_bef.png" width="125">
+            </td>
+            <td style="padding:5px">
+             ---->
+            </td>
+            <td style="padding:5px">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set.png" width="125">
+             </td>
+            <td style="padding:5px">
+             ---->
+            </td>
+            <td style="padding:5px">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set_key.png" width="125">
+             </td>
+        </tr>
+        <tr>
+           <td>Before Optimization</td>
+           <td> </td>
+           <td>After Optimization By Set</td>
+           <td> </td>
+           <td>After Optimization By Key</td>
+        </tr>
+    </table>
+</div>
+***
+
 **Merge Operators**
+
 Merge adjacent projection and selection operators. Selections will always be merged. However, merging projections can lead to an explosion of projection expression size. We actively check for such cases and avoid merging if this would increase the expression size dramatically. For example, consider a projection **A + A AS B** followed by a projection **B + B AS C**. Merging these two projections would result in the projection expression **A + A + A + A AS C** which has double the number of **A** references as the original projection. This optimization is important when computing transaction provenance. For a thorough explanation see the publications referenced on the GProM webpage.   
 
 **Factorize Attributes** 
+
 Try to factor attributes in projection expressions to reduce the number of references to attributes. We currently support addition and multiplication expressions in **CASE** constructs. For example, **CASE WHEN *cond **THEN A + 2 ELSE A END AS A***** can be refactored into **A + CASE WHEN *cond **THEN 2 ELSE 0 END AS A***** to reduce the number of references to attribute **A** from 2 to 1.   
 
 **Materialize Unsafe Projections**
+
 Force the backend database to materialize projections that could lead to uncontrolled expression growth if they would be merged with adjacent projections (as explained above for **merge\_ops**).   
 
 **Remove Redundant Projections**
+
 Removes projections that are unnecessary from a query, e.g., a projection on **A, B** over a table **R(A,B)** is redundant and should be removed to simplify the query.   
 
 **Remove Redundant Duplicate Removals**
+
 Removes duplicate removal operators if the application of duplicate removal has no effect on the query result. We check for two cases here: 1) if the input relation has at least one candidate key, then there are no duplicates and the operator has no effect and 2) if the result of the duplicate removal is later subjected to duplicate removal by a downstream operator and none of the operators on the path to this downstream operator are sensitive to the number of duplicates then the operator can be safely removed.   
 
 **Remove Redundant Window Operators**
+
 Remove window operators (corresponding to SQL **OVER** clause expressions) which produce an output that is not used by any downstream operators.   
 
 **Remove Unnecessary Columns**
+
 Based on an analysis of which columns of the relation produced by an operator are used by downstream operators, we add additional projections to remove unused columns.   
 
 **Pullup Duplicate Removals** 
+
 This optimization tries to pull up duplicate removal operators.   
 
 **Pullup Prov Projections**
+
 The provenance instrumentation used by GProM duplicates attributes of input tables using projection and propagates them to produce results annotated with provenance. This optimization tries to pull up such projections to delay the increase of schema sized caused by duplicating attributes.   
 
 ## Cost-based Optimization
