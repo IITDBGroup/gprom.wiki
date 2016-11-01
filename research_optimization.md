@@ -133,11 +133,11 @@ Remove window operators (corresponding to SQL **OVER** clause expressions) which
 
 Based on an analysis of which columns of the relation produced by an operator are used by downstream operators, we add additional projections to remove unused columns.   
 
-**Pullup Duplicate Removals** 
+**Pull up Duplicate Removals** 
 
 This optimization tries to pull up duplicate removal operators.   
 
-**Pullup Prov Projections**
+**Pull up Provenance Projections**
 
 The provenance instrumentation used by GProM duplicates attributes of input tables using projection and propagates them to produce results annotated with provenance. This optimization tries to pull up such projections to delay the increase of schema sized caused by duplicating attributes.   
 
