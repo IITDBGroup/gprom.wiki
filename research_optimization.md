@@ -82,19 +82,19 @@ Result:
     <table align="center">
         <tr>
             <td align="center">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_bef.png" width="75">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_bef.png" width="55">
             </td>
             <td width="10%">
              ---->
             </td>
             <td align="center">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set.png" width="75">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set.png" width="55">
              </td>
             <td width="10%">
              ---->
             </td>
             <td align="center">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set_key.png" width="75" >
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set_key.png" width="55" >
              </td>
         </tr>
         <tr>
