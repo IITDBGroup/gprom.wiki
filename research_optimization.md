@@ -87,13 +87,13 @@ Result:
             <td align="center">
                 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_bef.png" width="75">
             </td>
-            <td>
+            <td width="30%">
              ---->
             </td>
             <td align="center">
                 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set.png" width="75">
              </td>
-            <td width="70%">
+            <td width="30%">
              ---->
             </td>
             <td align="center">
