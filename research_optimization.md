@@ -229,6 +229,37 @@ Remove window operators (corresponding to SQL **OVER** clause expressions) which
 
 Based on an analysis of which columns of the relation produced by an operator are used by downstream operators, we add additional projections to remove unused columns.   
 
+***
+**Example**
+
+Query:
+
+     "SELECT A FROM (SELECT * FROM R,S WHERE A=C) sub"
+
+Result:
+
+<div id="image-table">
+    <table align="center">
+        <tr>
+            <td align="center">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/rm_clm_bef.png" width="175">
+            </td>
+            <td >
+             ---->
+            </td>
+            <td align="center">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/rm_clm_aft.png" width="155">
+             </td>
+        </tr>
+        <tr>
+           <td align="center">Before Optimization</td>
+           <td> </td>
+           <td align="center">After Optimization</td>
+        </tr>
+    </table>
+</div>
+***
+
 **Pull up Duplicate Removals** 
 
 This optimization tries to pull up duplicate removal operators.     
