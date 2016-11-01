@@ -14,18 +14,18 @@ Apply cost-based optimization. Default value: *FALSE*.
 Activate optimization option. Most options correspond to equivalence preserving relational algebra transformations. `-optimization.*optimization_option*` activates the option. To deactivate an option use `-optimization.*optimization_option* FALSE`. For example, `-optimization.merge_operators` activates a rule that merges adjacent selections and projections in a query.
 
 ### All Options
-+ `-optimization.push_selections`
-+ `-optimization.merge_operators`
-+ `-optimization.factor_proj_attr_in_expr`
-+ `-optimization.materialize_merge_unsafe_proj`
-+ `-optimization.remove_redundant_projections`
-+ `-optimization.remove_redundant_duplicate_operator`
-+ `-optimization.remove_unnecessary_window_operators`
-+ `-optimization.remove_unnecessary_columns`
-+ `-optimization.pull_up_deplicate_remove_operators`	
-+ `-optimization.pulling_up_provenance_proj`
-+ `-optimization.push_selections_through_joins`
-+ `-optimization.selection_move_around`
++ `-optimization.push_selections` -push selections
++ `-optimization.merge_operators` -merge operators
++ `-optimization.factor_proj_attr_in_expr` -factorize projection attributes in expression
++ `-optimization.materialize_merge_unsafe_proj` -materialize merge unsafe projection
++ `-optimization.remove_redundant_projections` -remove redundant projections
++ `-optimization.remove_redundant_duplicate_operator` -remove redundant duplicate operator
++ `-optimization.remove_unnecessary_window_operators` -remove unnecessary window operators
++ `-optimization.remove_unnecessary_columns` -remove unnecessary columns
++ `-optimization.pull_up_duplicate_remove_operators` -pull up duplicate removal operators	
++ `-optimization.pulling_up_provenance_proj` -pull up provenance projections
++ `-optimization.push_selections_through_joins` -push down selections through joins
++ `-optimization.selection_move_around` -selection move around
 
 ### Detail
 **Selection Move Around**
