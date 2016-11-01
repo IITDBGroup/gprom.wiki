@@ -65,12 +65,9 @@ Result:
 ***
 
 
-**Remove Redundant Duplicate Operators**
+**Remove Redundant Duplicate Removals**
 
-Duplicate removal (DR) operators are redundant if
-
-* The inputs do not have any duplicates (there is a key)
-* The output is later processed by another duplicate removal operator and in between there is no operator that can introduce duplicates
+Removes duplicate removal operators if the application of duplicate removal has no effect on the query result. We check for two cases here: 1) if the input relation has at least one candidate key, then there are no duplicates and the operator has no effect and 2) if the result of the duplicate removal is later subjected to duplicate removal by a downstream operator and none of the operators on the path to this downstream operator are sensitive to the number of duplicates then the operator can be safely removed.  
 
 ***
 **Example**
@@ -126,10 +123,7 @@ Force the backend database to materialize projections that could lead to uncontr
 **Remove Redundant Projections**
 
 Removes projections that are unnecessary from a query, e.g., a projection on **A, B** over a table **R(A,B)** is redundant and should be removed to simplify the query.   
-
-**Remove Redundant Duplicate Removals**
-
-Removes duplicate removal operators if the application of duplicate removal has no effect on the query result. We check for two cases here: 1) if the input relation has at least one candidate key, then there are no duplicates and the operator has no effect and 2) if the result of the duplicate removal is later subjected to duplicate removal by a downstream operator and none of the operators on the path to this downstream operator are sensitive to the number of duplicates then the operator can be safely removed.   
+ 
 
 **Remove Redundant Window Operators**
 
