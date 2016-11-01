@@ -93,7 +93,7 @@ Result:
             <td align="center">
                 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set.png" width="75">
              </td>
-            <td>
+            <td width="70%">
              ---->
             </td>
             <td align="center">
