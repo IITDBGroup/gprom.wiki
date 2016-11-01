@@ -117,7 +117,7 @@ The provenance instrumentation used by GProM duplicates attributes of input tabl
 
 Query:
 
-     "PROVENANCE OF (SELECT * FROM (SELECT * FROM R,S WHERE A=C))"
+     "PROVENANCE OF (SELECT * FROM (SELECT * FROM R,S WHERE A=C) sub)"
 
 Result:
 
@@ -268,11 +268,11 @@ This optimization tries to pull up duplicate removal operators.
 
 The following options control the behavior of GProM’s cost-based optimizer:
 
-**-cbo\_choice\_point\_remove\_duplicate\_removal** - makes a cost-based choice of whether to remove a duplicate removal operator when possible   
+**-cbo\_choice\_point\_remove\_duplicate\_removal** - makes a cost-based choice of whether to remove a duplicate removal operator when possible.   
 
 **-cbo\_max\_considered\_plans** *num\_plans* - stop cost-based optimization after *num\_plans* have been considered.   
 
-**-cbo\_sim\_ann\_const** *c* - Set the constant *c* used by the simulated annealing search strategy to calculate ap, e.g., c = 10, 20, 50 or 100   
+**-cbo\_sim\_ann\_const** *c* - Set the constant *c* used by the simulated annealing search strategy to calculate ap, e.g., c = 10, 20, 50 or 100.   
 
 **-cbo\_sim\_ann\_cooldown\_rate** -   
 Set the cooling down rate used by simulated annealing. Value has to be between 0.1 and 0.9.
