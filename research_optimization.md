@@ -160,13 +160,13 @@ Result:
     <table align="center">
         <tr>
             <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_bef.png" width="185">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_bef.png" width="50">
             </td>
             <td style="padding:5px">
              ---->
             </td>
             <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_aft.png" width="185">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_aft.png" width="50">
              </td>
         </tr>
         <tr>
@@ -203,13 +203,13 @@ Result:
     <table align="center">
         <tr>
             <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_bef.png" width="185">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_bef.png" width="50">
             </td>
             <td style="padding:5px">
              ---->
             </td>
             <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_aft.png" width="185">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_aft.png" width="55">
              </td>
         </tr>
         <tr>
