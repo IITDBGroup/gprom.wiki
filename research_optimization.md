@@ -152,7 +152,7 @@ Merge adjacent projection and selection operators. Selections will always be mer
 
 Query:
 
-     "SELECT A FROM (SELECT * FROM R) sub"
+     "SELECT C+C AS D FROM (SELECT A+A AS C FROM R) sub"
 
 Result:
 
