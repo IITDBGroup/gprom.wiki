@@ -225,6 +225,37 @@ Result:
 
 Remove window operators (corresponding to SQL **OVER** clause expressions) which produce an output that is not used by any downstream operators.   
 
+***
+**Example**
+
+Query:
+
+     "ELECT A FROM (SELECT SUM(A) OVER(PARTITION BY B ORDER BY B desc) AS W,A FROM R JOIN S ON A=C) sub"
+
+Result:
+
+<div id="image-table">
+    <table align="center">
+        <tr>
+            <td align="center">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/rm_w_bef.png" width="175">
+            </td>
+            <td >
+             ---->
+            </td>
+            <td align="center">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/rm_w_aft.png" width="155">
+             </td>
+        </tr>
+        <tr>
+           <td align="center">Before Optimization</td>
+           <td> </td>
+           <td align="center">After Optimization</td>
+        </tr>
+    </table>
+</div>
+***
+
 **Remove Unnecessary Columns**
 
 Based on an analysis of which columns of the relation produced by an operator are used by downstream operators, we add additional projections to remove unused columns.   
