@@ -159,13 +159,13 @@ Result:
 <div id="image-table">
     <table align="center">
         <tr>
-            <td style="padding:5px">
+            <td align="center">
                 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_bef.png" width="50">
             </td>
-            <td style="padding:5px">
+            <td >
              ---->
             </td>
-            <td style="padding:5px">
+            <td align="center">
                 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_aft.png" width="50">
              </td>
         </tr>
@@ -202,13 +202,13 @@ Result:
 <div id="image-table">
     <table align="center">
         <tr>
-            <td style="padding:5px">
+            <td align="center">
                 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_bef.png" width="50">
             </td>
-            <td style="padding:5px">
+            <td >
              ---->
             </td>
-            <td style="padding:5px">
+            <td align="center">
                 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_aft.png" width="55">
              </td>
         </tr>
