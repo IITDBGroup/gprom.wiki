@@ -108,6 +108,41 @@ Result:
 </div>
 ***
 
+**Pull up Provenance Projections**
+
+The provenance instrumentation used by GProM duplicates attributes of input tables using projection and propagates them to produce results annotated with provenance. This optimization tries to pull up such projections to delay the increase of schema sized caused by duplicating attributes. 
+
+***
+**Example**
+
+Query:
+
+     "PROVENANCE OF (SELECT * FROM (SELECT * FROM R,S WHERE A=C))"
+
+Result:
+
+<div id="image-table">
+    <table align="center">
+        <tr>
+            <td style="padding:5px">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/pullup_p_bef.png" width="125">
+            </td>
+            <td style="padding:5px">
+             ---->
+            </td>
+            <td style="padding:5px">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/pullup_p_aft.png" width="125">
+             </td>
+        </tr>
+        <tr>
+           <td>Before Optimization</td>
+           <td> </td>
+           <td>After Optimization</td>
+        </tr>
+    </table>
+</div>
+***
+
 **Merge Operators**
 
 Merge adjacent projection and selection operators. Selections will always be merged. However, merging projections can lead to an explosion of projection expression size. We actively check for such cases and avoid merging if this would increase the expression size dramatically. For example, consider a projection **A + A AS B** followed by a projection **B + B AS C**. Merging these two projections would result in the projection expression **A + A + A + A AS C** which has double the number of **A** references as the original projection. This optimization is important when computing transaction provenance. For a thorough explanation see the publications referenced on the GProM webpage.   
@@ -135,11 +170,7 @@ Based on an analysis of which columns of the relation produced by an operator ar
 
 **Pull up Duplicate Removals** 
 
-This optimization tries to pull up duplicate removal operators.   
-
-**Pull up Provenance Projections**
-
-The provenance instrumentation used by GProM duplicates attributes of input tables using projection and propagates them to produce results annotated with provenance. This optimization tries to pull up such projections to delay the increase of schema sized caused by duplicating attributes.   
+This optimization tries to pull up duplicate removal operators.     
 
 ## Cost-based Optimization
 
