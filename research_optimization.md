@@ -180,7 +180,7 @@ Result:
 
 **Factorize Attributes** 
 
-Try to factor attributes in projection expressions to reduce the number of references to attributes. We currently support addition and multiplication expressions in **CASE** constructs. For example, **CASE WHEN *cond **THEN A + 2 ELSE A END AS A***** can be refactored into **A + CASE WHEN *cond **THEN 2 ELSE 0 END AS A***** to reduce the number of references to attribute **A** from 2 to 1.   
+Try to factor attributes in projection expressions to reduce the number of references to attributes. We currently support addition and multiplication expressions in **CASE** constructs. For example, **CASE WHEN *cond* THEN A + 2 ELSE A END AS A** can be refactored into **A + CASE WHEN *cond* THEN 2 ELSE 0 END AS A** to reduce the number of references to attribute **A** from 2 to 1.   
 
 **Materialize Unsafe Projections**
 
