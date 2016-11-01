@@ -79,20 +79,20 @@ Result:
 <div id="image-table">
     <table align="center">
         <tr>
-            <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_bef.png" width="125">
+            <td align="center">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_bef.png" width="75">
             </td>
             <td style="padding:5px">
              ---->
             </td>
-            <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set.png" width="125">
+            <td align="center">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set.png" width="75">
              </td>
             <td style="padding:5px">
              ---->
             </td>
-            <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set_key.png" width="125">
+            <td align="center">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_aft_set_key.png" width="75" >
              </td>
         </tr>
         <tr>
