@@ -19,7 +19,7 @@ Activate optimization option. Most options correspond to equivalence preserving 
 + `-optimization.factor_proj_attr_in_expr` -factorize projection attributes in expression
 + `-optimization.materialize_merge_unsafe_proj` -materialize merge unsafe projection
 + `-optimization.remove_redundant_projections` -remove redundant projections
-+ `-optimization.remove_redundant_duplicate_operator` -remove redundant duplicate operators
++ `-optimization.remove_redundant_duplicate_operator` -remove redundant duplicate removals
 + `-optimization.remove_unnecessary_window_operators` -remove unnecessary window operators
 + `-optimization.remove_unnecessary_columns` -remove unnecessary columns
 + `-optimization.pull_up_duplicate_remove_operators` -pull up duplicate removal operators	
