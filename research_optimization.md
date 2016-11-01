@@ -67,6 +67,11 @@ Result:
 
 **Remove Redundant Duplicate Operators**
 
+Duplicate removal (DR) operators are redundant if
+
+* The inputs do not have any duplicates (there is a key)
+* The output is later processed by another duplicate removal operator and in between there is no operator that can introduce duplicates
+
 ***
 **Example**
 
@@ -82,7 +87,7 @@ Result:
             <td align="center">
                 <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/duplicate_removal_bef.png" width="75">
             </td>
-            <td style="padding:5px">
+            <td style="padding:10px">
              ---->
             </td>
             <td align="center">
