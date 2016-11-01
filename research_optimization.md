@@ -14,12 +14,12 @@ Apply cost-based optimization. Default value: *FALSE*.
 Activate optimization option. Most options correspond to equivalence preserving relational algebra transformations. `-optimization.*optimization_option*` activates the option. To deactivate an option use `-optimization.*optimization_option* FALSE`. For example, `-optimization.merge_operators` activates a rule that merges adjacent selections and projections in a query.
 
 ### All Options
-+ `-optimization.push_selections` -push selections
-+ `-optimization.merge_operators` -merge operators
++ `-optimization.push_selections` -push down selections
++ `-optimization.merge_operators` -merge adjacent projections and selections
 + `-optimization.factor_proj_attr_in_expr` -factorize projection attributes in expression
 + `-optimization.materialize_merge_unsafe_proj` -materialize merge unsafe projection
 + `-optimization.remove_redundant_projections` -remove redundant projections
-+ `-optimization.remove_redundant_duplicate_operator` -remove redundant duplicate operator
++ `-optimization.remove_redundant_duplicate_operator` -remove redundant duplicate operators
 + `-optimization.remove_unnecessary_window_operators` -remove unnecessary window operators
 + `-optimization.remove_unnecessary_columns` -remove unnecessary columns
 + `-optimization.pull_up_duplicate_remove_operators` -pull up duplicate removal operators	
@@ -64,23 +64,32 @@ Result:
 </div>
 ***
 
-**merge\_ops** - merge adjacent projection and selection operators. Selections will always be merged. However, merging projections can lead to an explosion of projection expression size. We actively check for such cases and avoid merging if this would increase the expression size dramatically. For example, consider a projection **A + A AS B** followed by a projection **B + B AS C**. Merging these two projections would result in the projection expression **A + A + A + A AS C** which has double the number of **A** references as the original projection. This optimization is important when computing transaction provenance. For a thorough explanation see the publications referenced on the GProM webpage.   
+**Merge Operators**
+Merge adjacent projection and selection operators. Selections will always be merged. However, merging projections can lead to an explosion of projection expression size. We actively check for such cases and avoid merging if this would increase the expression size dramatically. For example, consider a projection **A + A AS B** followed by a projection **B + B AS C**. Merging these two projections would result in the projection expression **A + A + A + A AS C** which has double the number of **A** references as the original projection. This optimization is important when computing transaction provenance. For a thorough explanation see the publications referenced on the GProM webpage.   
 
-**factor\_attrs** - try to factor attributes in projection expressions to reduce the number of references to attributes. We currently support addition and multiplication expressions in **CASE** constructs. For example, **CASE WHEN *cond **THEN A + 2 ELSE A END AS A***** can be refactored into **A + CASE WHEN *cond **THEN 2 ELSE 0 END AS A***** to reduce the number of references to attribute **A** from 2 to 1.   
+**Factorize Attributes** 
+Try to factor attributes in projection expressions to reduce the number of references to attributes. We currently support addition and multiplication expressions in **CASE** constructs. For example, **CASE WHEN *cond **THEN A + 2 ELSE A END AS A***** can be refactored into **A + CASE WHEN *cond **THEN 2 ELSE 0 END AS A***** to reduce the number of references to attribute **A** from 2 to 1.   
 
-**materialize\_unsafe\_proj** - Force the backend database to materialize projections that could lead to uncontrolled expression growth if they would be merged with adjacent projections (as explained above for **merge\_ops**).   
+**Materialize Unsafe Projections**
+Force the backend database to materialize projections that could lead to uncontrolled expression growth if they would be merged with adjacent projections (as explained above for **merge\_ops**).   
 
-**remove\_redundant\_projections** - Removes projections that are unnecessary from a query, e.g., a projection on **A, B** over a table **R(A,B)** is redundant and should be removed to simplify the query.   
+**Remove Redundant Projections**
+Removes projections that are unnecessary from a query, e.g., a projection on **A, B** over a table **R(A,B)** is redundant and should be removed to simplify the query.   
 
-**remove\_redundant\_duplicate\_removals** - Removes duplicate removal operators if the application of duplicate removal has no effect on the query result. We check for two cases here: 1) if the input relation has at least one candidate key, then there are no duplicates and the operator has no effect and 2) if the result of the duplicate removal is later subjected to duplicate removal by a downstream operator and none of the operators on the path to this downstream operator are sensitive to the number of duplicates then the operator can be safely removed.   
+**Remove Redundant Duplicate Removals**
+Removes duplicate removal operators if the application of duplicate removal has no effect on the query result. We check for two cases here: 1) if the input relation has at least one candidate key, then there are no duplicates and the operator has no effect and 2) if the result of the duplicate removal is later subjected to duplicate removal by a downstream operator and none of the operators on the path to this downstream operator are sensitive to the number of duplicates then the operator can be safely removed.   
 
-**remove\_redundant\_window\_operators** - Remove window operators (corresponding to SQL **OVER** clause expressions) which produce an output that is not used by any downstream operators.   
+**Remove Redundant Window Operators**
+Remove window operators (corresponding to SQL **OVER** clause expressions) which produce an output that is not used by any downstream operators.   
 
-**remove\_unnecessary\_columns** - Based on an analysis of which columns of the relation produced by an operator are used by downstream operators, we add additional projections to remove unused columns.   
+**Remove Unnecessary Columns**
+Based on an analysis of which columns of the relation produced by an operator are used by downstream operators, we add additional projections to remove unused columns.   
 
-**pullup\_duplicate\_removals** - This optimization tries to pull up duplicate removal operators.   
+**Pullup Duplicate Removals** 
+This optimization tries to pull up duplicate removal operators.   
 
-**pullup\_prov\_projections** - The provenance instrumentation used by GProM duplicates attributes of input tables using projection and propagates them to produce results annotated with provenance. This optimization tries to pull up such projections to delay the increase of schema sized caused by duplicating attributes.   
+**Pullup Prov Projections**
+The provenance instrumentation used by GProM duplicates attributes of input tables using projection and propagates them to produce results annotated with provenance. This optimization tries to pull up such projections to delay the increase of schema sized caused by duplicating attributes.   
 
 ## Cost-based Optimization
 
