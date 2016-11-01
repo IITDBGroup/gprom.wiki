@@ -147,6 +147,37 @@ Result:
 
 Merge adjacent projection and selection operators. Selections will always be merged. However, merging projections can lead to an explosion of projection expression size. We actively check for such cases and avoid merging if this would increase the expression size dramatically. For example, consider a projection **A + A AS B** followed by a projection **B + B AS C**. Merging these two projections would result in the projection expression **A + A + A + A AS C** which has double the number of **A** references as the original projection. This optimization is important when computing transaction provenance. For a thorough explanation see the publications referenced on the GProM webpage.   
 
+***
+**Example**
+
+Query:
+
+     "SELECT A FROM (SELECT * FROM R) sub"
+
+Result:
+
+<div id="image-table">
+    <table align="center">
+        <tr>
+            <td style="padding:5px">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_bef.png" width="185">
+            </td>
+            <td style="padding:5px">
+             ---->
+            </td>
+            <td style="padding:5px">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_aft.png" width="185">
+             </td>
+        </tr>
+        <tr>
+           <td>Before Optimization</td>
+           <td> </td>
+           <td>After Optimization</td>
+        </tr>
+    </table>
+</div>
+***
+
 **Factorize Attributes** 
 
 Try to factor attributes in projection expressions to reduce the number of references to attributes. We currently support addition and multiplication expressions in **CASE** constructs. For example, **CASE WHEN *cond **THEN A + 2 ELSE A END AS A***** can be refactored into **A + CASE WHEN *cond **THEN 2 ELSE 0 END AS A***** to reduce the number of references to attribute **A** from 2 to 1.   
@@ -159,6 +190,36 @@ Force the backend database to materialize projections that could lead to uncontr
 
 Removes projections that are unnecessary from a query, e.g., a projection on **A, B** over a table **R(A,B)** is redundant and should be removed to simplify the query.   
  
+***
+**Example**
+
+Query:
+
+     "SELECT A FROM (SELECT * FROM R) sub"
+
+Result:
+
+<div id="image-table">
+    <table align="center">
+        <tr>
+            <td style="padding:5px">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_bef.png" width="185">
+            </td>
+            <td style="padding:5px">
+             ---->
+            </td>
+            <td style="padding:5px">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/remove_proj_aft.png" width="185">
+             </td>
+        </tr>
+        <tr>
+           <td>Before Optimization</td>
+           <td> </td>
+           <td>After Optimization</td>
+        </tr>
+    </table>
+</div>
+***
 
 **Remove Redundant Window Operators**
 
