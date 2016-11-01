@@ -125,13 +125,13 @@ Result:
     <table align="center">
         <tr>
             <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/pullup_p_bef.png" width="125">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/pullup_p_bef.png" width="145">
             </td>
             <td style="padding:5px">
              ---->
             </td>
             <td style="padding:5px">
-                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/pullup_p_aft.png" width="125">
+                <img src="https://github.com/IITDBGroup/gprom/blob/master/examples/optimizationGraphs/graphs/pullup_p_aft.png" width="145">
              </td>
         </tr>
         <tr>
