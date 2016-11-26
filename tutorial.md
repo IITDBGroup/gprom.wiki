@@ -6,7 +6,7 @@ The [wiki](https://github.com/IITDBGroup/gprom/wiki/installation) has detailed i
 
 ```
 ./autogen.sh
-./configure
+./configure --disable-oracle --disable-postgres --disable-java
 make
 sudo make install
 ```
@@ -61,3 +61,4 @@ Provenance for SQL queries is only one of the features supported by GProM.
 * GProM can also generate provenance graphs for why and why-not questions over Datalog queries. This page documents the Datalog dialect supported by GProM [see here](https://github.com/IITDBGroup/gprom/wiki/lang_datalog). For some examples of these provenance graphs and the research behind them see [Datalog Provenance](https://github.com/IITDBGroup/gprom/wiki/datalog_prov).
 * GProM uses relational algebra as an intermediate code representation and features a heuristic and cost-based [optimizer](https://github.com/IITDBGroup/gprom/wiki/research_optimization) for such expressions. 
 * GProM can compute provenance for transactions using reenactment and can reenact sequences of updates and DDL commands. The SQL language extensions implementing these features are explained [here](https://github.com/IITDBGroup/gprom/wiki/sql_extensions). For a more scientific explanation of reenactment see [here](https://github.com/IITDBGroup/gprom/wiki/research_reenactment).
+* For convenient setup of GProM have a look at the docker containers we provide: [docker](https://github.com/IITDBGroup/gprom/wiki/docker)
