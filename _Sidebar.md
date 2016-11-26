@@ -15,6 +15,7 @@
 * [SQL Provenance][provsql]
 * [Datalog Provenance][provdl]
 * [GProM CLI Manpage][climan]
+* [GProM Docker Images][docker]
 
 ## Research
 
@@ -26,6 +27,7 @@
 [home]: https://github.com/IITDBGroup/gprom/wiki/Home
 [installation]: https://github.com/IITDBGroup/gprom/wiki/installation
 [tutorial]: https://github.com/IITDBGroup/gprom/wiki/tutorial
+[docker]: https://github.com/IITDBGroup/gprom/wiki/docker
 [provsql]: https://github.com/IITDBGroup/gprom/wiki/sql_extensions
 [provdl]: https://github.com/IITDBGroup/gprom/wiki/lang_datalog
 [climan]: https://github.com/IITDBGroup/gprom/blob/master/doc/gprom_man.md
