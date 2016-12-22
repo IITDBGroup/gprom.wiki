@@ -32,6 +32,47 @@ then `PROVENANCE OF (SELECT * FROM r);` will return:
  3 | 5 | 9 |                3 |                5 |                9
 ```
 
+Obviously this is not very useful for `SELECT * ...` style queries. Consider a slightly more complex query using aggregation over the table from above:
+
+```sql
+SELECT a, sum(b) AS x
+FROM r
+GROUP BY b;
+```
+
+This query returns:
+
+```
+ a | x
+---+---
+ 1 | 5 
+ 2 | 6
+ 3 | 9
+```
+
+To compute the provenance of this query run:
+
+```sql
+PROVENANCE OF (
+    SELECT a, sum(b) AS x
+	FROM r
+    GROUP BY b
+);
+```
+
+which returns:
+
+```
+ a | x | prov_r_a         | prov_r_b         | prov_r_c 
+---+---+---+------------------+------------------+------------------
+ 1 | 5 |                1 |                2 |                3
+ 1 | 5 |                1 |                3 |                4
+ 2 | 6 |                2 |                5 |                3
+ 2 | 6 |                2 |                1 |                7
+ 3 | 9 |                3 |                4 |                8
+ 3 | 9 |                3 |                5 |                9
+```
+
 
 A `PROVENANCE OF` request is treated as a query construct, e.g., it can be used as a subquery.
 
@@ -71,7 +112,7 @@ This statement will be executed by executing the update `UPDATE R SET a = a * 2 
 PROVENANCE WITH ONLY UPDATED OF (UPDATE R SET a = a * 2 WHERE b = 5);
 ```
 --->
-To capture the provenance, you have to know the transaction XID (transaction identifier) of a transaction that was executed at some point in the past.  For instance, 
+To capture the provenance, you have to know the transaction XID (transaction identifier) of a transaction that was executed at some point in the past. To get the internal identifier of a transaction use Oracle's audit logging facility [https://blogs.oracle.com/imc/entry/oracle_database_12c_new_unified](https://blogs.oracle.com/imc/entry/oracle_database_12c_new_unified):  For instance, to compute provenance for transaction `12345` run:
 
 ```sql
 PROVENANCE OF TRANSACTION 12345;
@@ -87,7 +128,7 @@ The user can also select the table modified by the transaction for which provena
 If you want to compute the provenance of a different table modified by the transaction then you have to use the `WITH TABLE X` option:
 
 ```sql
-PROVENANCE WITH TABLE S OF (UPDATE S SET c = 14; DELETE FROM R WHERE b < 5;);
+PROVENANCE WITH TABLE S OF TRANSACTION 12345;
 ```
 
 To restrict the results to rows modified by the transaction, add the `ONLY UPDATED` option:
@@ -201,21 +242,21 @@ The result would be
 
 GProM also supports reenactment of a list of statements provided by the user. These statements can either be executed over the current database state or over a past state (currently this is only works for Oracle backends if Oracle's time travel features are activated). For example, to get the state of relation `R` produced by the updates:
 
-```
+```sql
 UPDATE R SET a = a + 2 WHERE b = 5;
 DELETE FROM R WHERE b > 3;)
 ```
 
 you would have to use the reenactment request:
 
-```
+```sql
 REENACT (UPDATE R SET a = a + 2 WHERE b = 5; DELETE FROM R WHERE b > 3;);
 ```
 
 
 GProM also has limited support for DDL commands in reenactment, e.g.,
 
-```
+```sql
 REENACT (CREATE TABLE mytab (a int, b int); INSERT INTO mytab VALUES (1,1); INSERT INTO mytab VALUES (2,3); UPDATE mytab SET a = a + 2 WHERE b = 3;);
 ```
 

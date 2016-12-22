@@ -15,6 +15,7 @@
 * [SQL Provenance][provsql]
 * [Datalog Provenance][provdl]
 * [GProM CLI Manpage][climan]
+* [Provenance Graph Webviewer][pgview]
 * [GProM Docker Images][docker]
 
 ## Research
