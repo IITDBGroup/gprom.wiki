@@ -29,6 +29,7 @@
 [installation]: https://github.com/IITDBGroup/gprom/wiki/installation
 [tutorial]: https://github.com/IITDBGroup/gprom/wiki/tutorial
 [docker]: https://github.com/IITDBGroup/gprom/wiki/docker
+[pgview]: https://github.com/IITDBGroup/gprom/wiki/pgview
 [provsql]: https://github.com/IITDBGroup/gprom/wiki/sql_extensions
 [provdl]: https://github.com/IITDBGroup/gprom/wiki/lang_datalog
 [climan]: https://github.com/IITDBGroup/gprom/blob/master/doc/gprom_man.md
