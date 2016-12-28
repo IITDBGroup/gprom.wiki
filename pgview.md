@@ -2,6 +2,10 @@
 
 This is a Python Flask application that renders provenance graphs for Datalog queries using GProM. The code is under `clients/pythonweb`. Before using the application you need to build and install gprom and edit the settings in `clients/ptyhonweb/provgraph_web/connsettings.py` to point the application to an Oracle database instance to be used to run queries.
 
+## Demo Online Version
+
+* [ec2-35-164-188-60.us-west-2.compute.amazonaws.com:5000](demo running on AWS)
+
 ## Prerequisites
 
 You need to install the required python packages, e.g., create a python virtual environment and run:
