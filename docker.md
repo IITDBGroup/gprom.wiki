@@ -4,8 +4,8 @@ We have automated builds setup for several [docker](https://www.docker.com/) ima
 
 ## Overview of images
 
-- `docker pull docker pull iitdbgroup/gprom-ubuntu-example-sqlite`: Ubuntu image with preinstalled GProM compiled to support the sqlite backend. Per default runs gprom CLI and connects to an sqlite database `gprom/src/examples/test.db` that is part of the GProM github repository
-- `docker pull docker pull iitdbgroup/gprom-ubuntu-example-sqlite-datalog`: Same as `iitdbgroup/gprom-ubuntu-example-sqlite` but starts `gprom` with the Datalog frontend
+- `docker pull iitdbgroup/gprom-ubuntu-example-sqlite`: Ubuntu image with preinstalled GProM compiled to support the sqlite backend. Per default runs gprom CLI and connects to an sqlite database `gprom/src/examples/test.db` that is part of the GProM github repository
+- `docker pull iitdbgroup/gprom-ubuntu-example-sqlite-datalog`: Same as `iitdbgroup/gprom-ubuntu-example-sqlite` but starts `gprom` with the Datalog frontend
 - `docker pull iitdbgroup/gprom-debian-all-backends`: A debian image with GProM compiled with support for all backends and Java support
 
 ### General information
@@ -19,6 +19,8 @@ docker run -ti --entrypoint /bin/bash iitdbgroup/gprom-ubuntu-example-sqlite
 would create an interactive shell.
 
 ## Image iitdbgroup/gprom-ubuntu-example-sqlite
+
+[![](https://images.microbadger.com/badges/image/iitdbgroup/gprom-ubuntu-example-sqlite.svg)](https://microbadger.com/images/iitdbgroup/gprom-ubuntu-example-sqlite "Get your own image badge on microbadger.com")
 
 This image starts `gprom` with the Oracle SQL frontend connecting to the example SQLite database (stored in  `gprom/src/examples/test.db` in the image). For instance to start a new container run:
 
@@ -62,6 +64,9 @@ docker run -ti --name gpromshell --entrypoint /bin/bash iitdbgroup/gprom-ubuntu-
 
 ## Image iitdbgroup/gprom-ubuntu-example-sqlite-datalog
 
+
+[![](https://images.microbadger.com/badges/image/iitdbgroup/gprom-ubuntu-example-sqlite-datalog.svg)](https://microbadger.com/images/iitdbgroup/gprom-ubuntu-example-sqlite-datalog "Get your own image badge on microbadger.com")
+
 This is an extension of `iitdbgroup/gprom-ubuntu-example-sqlite` overriding the default commandline arguments to run `gprom` with the Datalog frontend. Example usage:
 
 ~~~
@@ -81,5 +86,7 @@ $
 ~~~
 
 ## Image iitdbgroup/gprom-debian-all-backends
+
+[![](https://images.microbadger.com/badges/image/iitdbgroup/gprom-debian-all-backends.svg)](https://microbadger.com/images/iitdbgroup/gprom-debian-all-backends "Get your own image badge on microbadger.com")
 
 This image contains gprom build with support for all backend databases
