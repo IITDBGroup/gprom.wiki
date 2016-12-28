@@ -4,7 +4,7 @@ This is a Python Flask application that renders provenance graphs for Datalog qu
 
 ## Demo Online Version
 
-* [ec2-35-164-188-60.us-west-2.compute.amazonaws.com:5000](demo running on AWS)
+* [demo running on AWSD](ec2-35-164-188-60.us-west-2.compute.amazonaws.com:5000)
 
 ## Prerequisites
 
