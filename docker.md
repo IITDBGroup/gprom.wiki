@@ -36,15 +36,15 @@ Please input a SQL command, '\q' to exit the program, or '\h' for help
 ======================================================================
 
 Oracle SQL - SQLite:/gprom/src/examples/test.db$SELECT * FROM r;
-A|B|
-----------------------------------------
-1|1|
-2|3|
-Oracle SQL - SQLite:/gprom/src/examples/test.db$PROVENANCE OF (SELECT A FROM r);
-A|PROV_R_A|PROV_R_B|
-----------------------------------------
-1|1|1|
-2|2|3|
+ A | B |
+--------
+ 1 | 1 |
+ 2 | 3 |
+ Oracle SQL - SQLite:/gprom/src/examples/test.db$PROVENANCE OF (SELECT A FROM r);
+ A | PROV_R_A | PROV_R_B |
+--------------------------
+ 2 | 2        | 3        |
+ 1 | 1        | 1        |
 Oracle SQL - SQLite:/gprom/src/examples/test.db$\q
 ~~~
 
@@ -72,10 +72,10 @@ Please input a SQL command, '\q' to exit the program, or '\h' for help
 ======================================================================
 
 Datalog - SQLite:/gprom/src/examples/test.db$Q(X) :- R(X,Y).
-A0|
-----------------------------------------
-1|
-2|
+ A0 |
+-----
+ 1  |
+ 2  |
 Datalog - SQLite:/gprom/src/examples/test.db$\q
 $
 ~~~
