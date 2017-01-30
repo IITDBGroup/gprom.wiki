@@ -7,7 +7,7 @@ GProM supports the generation of provenance graphs that explain why a tuple exis
 The datalog parser is activated by changing the parser, analyzer, and translator plugins to `dl` using the following command line options.
 
 ```
-gprom -Pparser dl -Panalyzer dl -Ptranslator dl
+gprom -frontend dl
 ```
 
 This will cause GProM to translate the input Datalog program into relational algebra (and translate this into SQL). Use `-Pexecutor run` to run the SQL code or ` -Pexecutor sql` to just print the SQL code to `stdout`.
