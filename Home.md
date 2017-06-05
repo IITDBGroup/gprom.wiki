@@ -22,7 +22,7 @@ Currently, GProM supports two frontend languages:
 
 ## Supported Backends
 
-Currently, GProM fully supports **Oracle** and has limited support for **SQLite** and **PostgreSQL**. 
+Currently, GProM fully supports **Oracle** and has limited support for **SQLite**, **PostgreSQL**, and **MonetDB**. 
 
 ## Plugin Guide
 

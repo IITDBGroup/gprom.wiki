@@ -33,6 +33,8 @@ To build with SQLite support you need to install
 
 + SQLite3, install the development version as package  **sqlite3-dev** 
 
+To build with MonetDB support you need the Mapi library
+
 # Quick Walk-through
 
 1. Install dependencies 
@@ -159,6 +161,10 @@ sudo apt-get install sqlite3-dev
 
 On Mac OS X you can use a package manager like `fink`, `homebrew`, or `macports`. Alternatively, build SQLite from source: [https://sqlite.org/download.html](https://sqlite.org/download.html).
 
+## Install and setup MonetDB (OPTIONAL)
+
+Please have a look at [https://www.monetdb.org/Downloads](https://www.monetdb.org/Downloads) to see how to install and setup MonetDB. 
+
 ## Build GProM ##
 
 Clone the repository from github and  switch to the directory you cloned the git repository into, e.g.,
@@ -181,6 +187,7 @@ cd $HOME/gprom
 	+ `--disable-oracle` - do not build with support for Oracle backends
 	+ `--disable-postgres` - do not build with support for Postgres backends
     + `--disable-sqlite` - do not build with support for SQLite backends
+    + `--disable-monetdb` - do not build with support for MonetDB backends
 
 Assuming you have installed OCILIB into `$HOME/ocilib` and OCI into `$HOME/instantclient`, you would run configure like this:
 
@@ -220,8 +227,9 @@ Below is a description of all GProM-specific configure options.
 + `--disable-oracle` - Disable compilation with support for Oracle backends
 + `--disable-postgres` - Disable compilation with support for Postgres backends
 + `--disable-sqlite` - Disable compilation with support for SQLite backends
++ `--disable-monetdb` - Disable compilation with support for MonetDB backends
 + `--disable-java` - Disable building of Java bindings
-+ `--disable-readline` - Disable compilation with support for readline library
++ `--disable-readline` - Disable compilation with support for readline library in the client
 + `--disable-logging` - Disable logging
 + `--enable-link-perftools` - Link against google perftools library
 + `--enable-gprof` - Activate profiling with gprof
@@ -232,3 +240,4 @@ Below is a description of all GProM-specific configure options.
 + `--with-oci-headers=X` - set location of Oracle OCI library header files
 + `--with-ocilib=X` - set location of OCILIB library
 + `--with-libpq=X` - set location of PostgreSQL libpq library
++ `--with-mapi=X` - set location of MonetDB mapi library

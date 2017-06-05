@@ -253,6 +253,18 @@ you would have to use the reenactment request:
 REENACT (UPDATE R SET a = a + 2 WHERE b = 5; DELETE FROM R WHERE b > 3;);
 ```
 
+The reenact statement can also be used to track provenance for the reenacted operations:
+
+```sql
+REENACT WITH PROVENANCE (UPDATE R SET a = a + 2 WHERE b = 5; UPDATE R SET b = 6 WHERE b <= 5;);
+```
+
+For reenacting with provenance, we also support the options influencing provenance tracking as described above for provenance capture for transactions, e.g., 
+
+```sql
+REENACT WITH PROVENANCE ONLY UPDATED SHOW INTERMEDIATE STATEMENT ANNOTATIONS (UPDATE R SET a = 2 WHERE B = 1; INSERT INTO R VALUES (10,20););
+```
+
 
 GProM also has limited support for DDL commands in reenactment, e.g.,
 
@@ -268,3 +280,5 @@ A|B|
 1|1|
 4|3|
 ```
+
+Note that provenance tracking for DDL commands is currently not supported yet. 
