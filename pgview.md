@@ -29,7 +29,7 @@ GPROM_PORT=1521
 GPROM_BACKEND='oracle'
 ```
 
-Note that `GPROM_DB` is the `SID` of an Oracle instance. You can also change to a different backend such as SQLite, but GProM support for other backends is less complete. For SQLite, just set `GPROM_DB` to the path of the `.db` file you want to use:
+Note that `GPROM_DB` is the `SID` of an Oracle instance. You can also change to a different backend such as SQLite, but GProM support for other backends is less complete. For SQLite, just set `GPROM_DB` to the path of the `.db` file you want to use. Note that the other options are ignored but have to be set to a valid string.
 
 ```python
 # Please change host, user, and password
@@ -53,7 +53,7 @@ GPROM_PORT=1521
 GPROM_BACKEND='oracle'
 ```
 
-Note that the other options are ignored but have to be set to a valid string.
+
 
 
 ### Start a container
