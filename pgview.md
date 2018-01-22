@@ -1,6 +1,6 @@
 # Web-based PUG Provenance Explorer
 
-This is a Python Flask application that renders provenance graphs for Datalog queries using the PUG (Provenance Unification through Graphs) extension of GProM. The code can be found under `clients/pythonweb` in the git repository. Before using the application you need to build and install gprom and edit the settings in `clients/ptyhonweb/provgraph_web/connsettings.py` to point the application to an Oracle database instance to be used to run queries. Alternatively, you can use a docker image that we provide.
+This is a Python Flask application that renders provenance graphs for Datalog queries using the **PUG** (Provenance Unification through Graphs) extension of GProM. The code can be found under `clients/pythonweb` in the git repository. Before using the application you need to build and install gprom and edit the settings in `clients/ptyhonweb/provgraph_web/connsettings.py` to point the application to an Oracle database instance to be used to run queries. Alternatively, you can use a docker image that we provide.
 
 ## Demo Online Version
 
