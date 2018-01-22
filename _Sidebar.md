@@ -8,15 +8,18 @@
 ## Installation
 
 * [Installation and Setup][installation]
+* [GProM Docker Images][docker]
+
+## Frontend Languages ##
+
+* [SQL with Provenance][provsql]
+* [Datalog with Provenance][provdl]
 
 ## Usage ##
 
 * [Quick Tutorial][tutorial]
-* [SQL Provenance][provsql]
-* [Datalog Provenance][provdl]
 * [GProM CLI Manpage][climan]
-* [Provenance Graph Webviewer][pgview]
-* [GProM Docker Images][docker]
+* [PUG Web Explorer][pgview]
 
 ## Research
 
