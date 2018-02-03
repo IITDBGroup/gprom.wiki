@@ -8,6 +8,7 @@
 ## Installation
 
 * [Installation and Setup][installation]
+* [JDBC Driver][jdbc]
 * [GProM Docker Images][docker]
 
 ## Frontend Languages ##
@@ -32,6 +33,7 @@
 [installation]: https://github.com/IITDBGroup/gprom/wiki/installation
 [tutorial]: https://github.com/IITDBGroup/gprom/wiki/tutorial
 [docker]: https://github.com/IITDBGroup/gprom/wiki/docker
+[jdbc]: https://github.com/IITDBGroup/gprom/wiki/jdbc
 [pgview]: https://github.com/IITDBGroup/gprom/wiki/pgview
 [provsql]: https://github.com/IITDBGroup/gprom/wiki/sql_extensions
 [provdl]: https://github.com/IITDBGroup/gprom/wiki/lang_datalog
