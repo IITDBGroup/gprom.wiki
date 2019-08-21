@@ -27,7 +27,7 @@ SEQUENCED TEMPORAL (
 
 For example, consider the following GProM session:
 
-~~~sh
+~~~
 Oracle SQL - Postgres:postgres@127.0.0.1:gpromtest$SELECT * FROM warehouse ORDER BY time_begin, time_end;
  item  | time_begin | time_end |
 --------------------------------
