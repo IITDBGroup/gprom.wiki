@@ -13,7 +13,8 @@
 
 ## Frontend Languages ##
 
-* [SQL with Provenance][provsql]
+* [SQL + Provenance][provsql]
+* [SQL + temporal][temporal]
 * [Datalog with Provenance][provdl]
 
 ## Usage ##
@@ -41,3 +42,4 @@
 [reenactment]: https://github.com/IITDBGroup/gprom/wiki/research_reenactment
 [whywhynot]: https://github.com/IITDBGroup/gprom/wiki/datalog_prov
 [optimization]: https://github.com/IITDBGroup/gprom/wiki/research_optimization
+[temporal]: https://github.com/IITDBGroup/gprom/wiki/temporal
