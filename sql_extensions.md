@@ -9,7 +9,7 @@ PROVENANCE OF (SELECT * FROM r);
 Such an expression will be rewritten into a instrumented query that returns the provenance of the input query. The result of a query instrumented for provenance capture is the original query result paired with provenance.  Additional attributes are added to the result schema to store the provenance. For example, if `SELECT * FROM r` returns
 
 ```
- a | b | c 
+ a | b | c
 ---+---+---
  1 | 2 | 3
  1 | 3 | 4
@@ -22,7 +22,7 @@ Such an expression will be rewritten into a instrumented query that returns the 
 then `PROVENANCE OF (SELECT * FROM r);` will return:
 
 ```
- a | b | c | prov_r_a         | prov_r_b         | prov_r_c 
+ a | b | c | prov_r_a         | prov_r_b         | prov_r_c
 ---+---+---+------------------+------------------+------------------
  1 | 2 | 3 |                1 |                2 |                3
  1 | 3 | 4 |                1 |                3 |                4
@@ -37,7 +37,7 @@ Obviously this is not very useful for `SELECT * ...` style queries. Consider a s
 ```sql
 SELECT a, sum(b) AS x
 FROM r
-GROUP BY b;
+GROUP BY a;
 ```
 
 This query returns:
@@ -45,7 +45,7 @@ This query returns:
 ```
  a | x
 ---+---
- 1 | 5 
+ 1 | 5
  2 | 6
  3 | 9
 ```
@@ -63,7 +63,7 @@ PROVENANCE OF (
 which returns:
 
 ```
- a | x | prov_r_a         | prov_r_b         | prov_r_c 
+ a | x | prov_r_a         | prov_r_b         | prov_r_c
 ---+---+---+------------------+------------------+------------------
  1 | 5 |                1 |                2 |                3
  1 | 5 |                1 |                3 |                4
@@ -78,7 +78,7 @@ A `PROVENANCE OF` request is treated as a query construct, e.g., it can be used 
 
 ```sql
 SELECT *
-FROM 
+FROM
     PROVENANCE OF (SELECT * FROM r) AS p
 WHERE prov_r_a = 3;
 ```
@@ -96,7 +96,7 @@ PROVENANCE AS OF TIMESTAMP '2013-12-01 08:00:00' OF (SELECT * FROM r);
 
 # Provenance for Transactions #
 
-GProM also can retroactively capture the provenance of a transaction. This is currently only supported for Oracle backends and require Oracles Flashback Archive (FBA) and auditing features to be activated. Auditing is used to access the SQL statements executed by the transaction and FBA is used for time travel queries. 
+GProM also can retroactively capture the provenance of a transaction. This is currently only supported for Oracle backends and require Oracles Flashback Archive (FBA) and auditing features to be activated. Auditing is used to access the SQL statements executed by the transaction and FBA is used for time travel queries.
 
 <!--- The examples above all compute the provenance of queries. Our system also supports provenance computation for DML statements (`UPDATE`, `DELETE`, and `INSERT`) and transactions.
 
@@ -164,7 +164,7 @@ PROVENANCE TYPE COPY OF (SELECT * FROM r);
 
 # Custom Provenance and Controlling Provenance Capture
 
-We enable the user to choose how far to trace back provenance and to instruct our system to use certain attributes as provenance. 
+We enable the user to choose how far to trace back provenance and to instruct our system to use certain attributes as provenance.
 
 By using the `BASERELATION` keyword after a `FROM` clause item within a provenance statement, the user instructs the system to not trace provenance into the subquery, but instead treat it as an input relation.
 
@@ -195,7 +195,7 @@ Similarly, if only certain attributes should be duplicated as provenance this ca
 PROVENANCE OF (
     SELECT sum(a)
     FROM R USE PROVENANCE (a)
-    GROUP BY b 
+    GROUP BY b
 );
 ```
 
@@ -204,7 +204,7 @@ The user can also ask the system to show provenance for intermediate results of 
 ```sql
 PROVENANCE OF (
   SELECT count(*) AS highTotals
-  FROM 
+  FROM
              (SELECT sum(amount) AS total
              FROM accounts
              GROUP BY user
@@ -215,7 +215,7 @@ PROVENANCE OF (
 In this example, each tuple in the result would be paired with its provenance in the accounts table and with its provenance in the results of the subquery `sub`. Consider the following accounts table:
 
 ```
-  usr   | amount 
+  usr   | amount
 --------+--------
  Peter  |   6000
  Peter  |   8000
@@ -228,7 +228,7 @@ In this example, each tuple in the result would be paired with its provenance in
 The result would be
 
 ```
- hightotals | prov_sub_total | prov_accounts_usr        | prov_accounts_amount 
+ hightotals | prov_sub_total | prov_accounts_usr        | prov_accounts_amount
 ------------+----------------+--------------------------+-----------------------------
           2 |          14050 | Peter                    |                        6000
           2 |          14050 | Peter                    |                        8000
@@ -259,7 +259,7 @@ The reenact statement can also be used to track provenance for the reenacted ope
 REENACT WITH PROVENANCE (UPDATE R SET a = a + 2 WHERE b = 5; UPDATE R SET b = 6 WHERE b <= 5;);
 ```
 
-For reenacting with provenance, we also support the options influencing provenance tracking as described above for provenance capture for transactions, e.g., 
+For reenacting with provenance, we also support the options influencing provenance tracking as described above for provenance capture for transactions, e.g.,
 
 ```sql
 REENACT WITH PROVENANCE ONLY UPDATED SHOW INTERMEDIATE STATEMENT ANNOTATIONS (UPDATE R SET a = 2 WHERE B = 1; INSERT INTO R VALUES (10,20););
@@ -281,4 +281,4 @@ A|B|
 4|3|
 ```
 
-Note that provenance tracking for DDL commands is currently not supported yet. 
+Note that provenance tracking for DDL commands is currently not supported yet.
