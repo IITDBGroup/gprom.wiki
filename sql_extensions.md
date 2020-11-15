@@ -56,7 +56,7 @@ To compute the provenance of this query run:
 PROVENANCE OF (
     SELECT a, sum(b) AS x
 	FROM r
-    GROUP BY b
+    GROUP BY a
 );
 ```
 
