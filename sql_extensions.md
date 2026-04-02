@@ -85,84 +85,15 @@ WHERE prov_r_a = 3;
 
 # Provenance for Queries
 
-## Compute Provenance of a Query Executed in the Past
+## Adding Identifiers for Result Rows
 
-Using the `AS OF` clause the user can request the provenance of a query as it would have been if the query would have been executed at some time in the past. `AS OF` can either be specified as a timestamp `TIMESTAMP '2013-12-01 08:00:00'` or using an SCN `SCN 12345`.
-
-```sql
-PROVENANCE AS OF TIMESTAMP '2013-12-01 08:00:00' OF (SELECT * FROM r);
-```
-
-
-# Provenance for Transactions #
-
-GProM also can retroactively capture the provenance of a transaction. This is currently only supported for Oracle backends and require Oracles Flashback Archive (FBA) and auditing features to be activated. Auditing is used to access the SQL statements executed by the transaction and FBA is used for time travel queries.
-
-<!--- The examples above all compute the provenance of queries. Our system also supports provenance computation for DML statements (`UPDATE`, `DELETE`, and `INSERT`) and transactions.
-
-If the user asks for the provenance of an update, we first execute the update and then compute its provenance. For example:
+To have Gprom add an tuple identifier to each row in the original query's result add the `WITH RESULTTIDS` row.
 
 ```sql
-PROVENANCE OF (UPDATE R SET a = a * 2 WHERE b = 5);
+PROVENANCE WITH RESULTTIDS OF (...)
 ```
 
-This statement will be executed by executing the update `UPDATE R SET a = a * 2 WHERE b = 5` and afterwards we will compute the provenance of the update operation. Per default this will be the provenance of the whole updated table. If the user only wants to see the provenance of updated tuples she has to use the `WITH ONLY UPDATED` option:
-
-```sql
-PROVENANCE WITH ONLY UPDATED OF (UPDATE R SET a = a * 2 WHERE b = 5);
-```
---->
-To capture the provenance, you have to know the transaction XID (transaction identifier) of a transaction that was executed at some point in the past. To get the internal identifier of a transaction use Oracle's audit logging facility [https://blogs.oracle.com/imc/entry/oracle_database_12c_new_unified](https://blogs.oracle.com/imc/entry/oracle_database_12c_new_unified):  For instance, to compute provenance for transaction `12345` run:
-
-```sql
-PROVENANCE OF TRANSACTION 12345;
-```
-
-<!-- or -->
-
-<!-- ```sql -->
-<!-- PROVENANCE OF (UPDATE R SET a = a + 2 WHERE b = 5; DELETE FROM R WHERE b > 3;); -->
-<!-- ``` -->
-
-The user can also select the table modified by the transaction for which provenance should be tracked. The default is the last table updated by the transaction.
-If you want to compute the provenance of a different table modified by the transaction then you have to use the `WITH TABLE X` option:
-
-```sql
-PROVENANCE WITH TABLE S OF TRANSACTION 12345;
-```
-
-To restrict the results to rows modified by the transaction, add the `ONLY UPDATED` option:
-
-
-```sql
-PROVENANCE WITH ONLY UPDATED OF TRANSACTION 12345;
-```
-
-Furthermore, to show intermediate versions of the tracked table as seen by each update of the transaction add the `SHOW INTERMEDIATE` option:
-
-```sql
-PROVENANCE WITH SHOW INTERMEDIATE OF TRANSACTION 12345;
-```
-
-When the `STATEMENT ANNOTATIONS` option is given then additional boolean attributes are added to the schema which store for each row which of the transaction's updates did modify this row:
-
-```sql
-PROVENANCE WITH STATEMENT ANNOTATIONS OF TRANSACTION 12345;
-```
-
-
-<!---
-## Provenance Computation Options
-
-The user can select the provenance to by using the optional  `TYPE (provenancetype)` . The default is the standard perm provenance semantics ( **PI-CS** ). For example,
-
-```sql
-PROVENANCE TYPE COPY OF (SELECT * FROM r);
-```
---->
-
-
-# Custom Provenance and Controlling Provenance Capture
+## Custom Provenance and Controlling Provenance Capture
 
 We enable the user to choose how far to trace back provenance and to instruct our system to use certain attributes as provenance.
 
@@ -237,6 +168,132 @@ The result would be
           2 |          10100 | Astrid                   |                         100
           2 |          10100 | Astrid                   |                        9900
 ```
+
+
+
+## Semiring Provenance
+
+GProM supports evaluating provenance for SPJ queries in several semirings. You should make sure to have a single attribute in the input tables (or in a table created by a subquery) that store the annotations you want to process and that you inform gprom about it using `HAS PROVENANCE`. You can select one of the supported semirings: 
+- `N`: natural number semiring, 
+- `NX`: provenance polynomials, 
+- `TROPICAL`: tropical semiring
+- `VITERBI`: Viterbi semiring
+by adding the `WITH SEMIRING COMBINER` clause:
+
+```sql
+PROVENANCE WITH SEMIRING COMBINER NX OF (
+  SELECT 1 
+  FROM r_nx HAS PROVENANCE (prov), 
+       s_nx HAS PROVENANCE (prov)
+);
+```
+
+Alternatively, you can specify the addition and multiplication operations. The addition operation should be an expression involving an aggregation function over a single attribute (the naming is irrelevant). The multiplication operation is a scalar expression over two variables. For instance, for the natural numbers semiring:
+
+```sql
+PROVENANCE WITH SEMIRING COMBINER ADD (sum(k)) MULT (k + l) OF (...)
+```
+
+As an example consider this session using the default gprom duckdb database (`blackboxtests/testdb/testDB-sqlite.sql`):
+
+```sh
+Oracle SQL - DuckDB:./blackboxtests/test-duckdb.db$SELECT * FROM r_nx;
+ A | B | PROV |
+---------------
+ 1 | 1 | x1   |
+ 1 | 2 | x2   |
+ 2 | 1 | x3   |
+ 2 | 3 | x4   |
+Oracle SQL - DuckDB:./blackboxtests/test-duckdb.db$SELECT * FROM s_nx;
+ C | D | PROV |
+---------------
+ 2 | 2 | y1   |
+ 2 | 3 | y2   |
+ 3 | 2 | y3   |
+ 1 | 4 | y4   |
+Oracle SQL - DuckDB:./blackboxtests/test-duckdb.db$PROVENANCE WITH SEMIRING COMBINER NX OF (SELECT 1 FROM r_nx HAS PROVENANCE (prov), s_nx HAS PROVENANCE (prov));
+ 1 | PROV                                                                                                                                                                                          |
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 1 | (x1 * y1) + (x2 * y1) + (x3 * y1) + (x4 * y1) + (x1 * y2) + (x2 * y2) + (x3 * y2) + (x4 * y2) + (x1 * y3) + (x2 * y3) + (x3 * y3) + (x4 * y3) + (x1 * y4) + (x2 * y4) + (x3 * y4) + (x4 * y4) |
+Oracle SQL - DuckDB:./blackboxtests/test-duckdb.db$
+```
+
+## Compute Provenance of a Query Executed in the Past
+
+Using the `AS OF` clause the user can request the provenance of a query as it would have been if the query would have been executed at some time in the past. `AS OF` can either be specified as a timestamp `TIMESTAMP '2013-12-01 08:00:00'` or using an SCN `SCN 12345`. **This is currently only supported for the Oracle backend**.
+
+```sql
+PROVENANCE AS OF TIMESTAMP '2013-12-01 08:00:00' OF (SELECT * FROM r);
+```
+
+
+# Provenance for Transactions #
+
+GProM also can retroactively capture the provenance of a transaction. This is currently only supported for Oracle backends and require Oracles Flashback Archive (FBA) and auditing features to be activated. Auditing is used to access the SQL statements executed by the transaction and FBA is used for time travel queries.
+
+<!--- The examples above all compute the provenance of queries. Our system also supports provenance computation for DML statements (`UPDATE`, `DELETE`, and `INSERT`) and transactions.
+
+If the user asks for the provenance of an update, we first execute the update and then compute its provenance. For example:
+
+```sql
+PROVENANCE OF (UPDATE R SET a = a * 2 WHERE b = 5);
+```
+
+This statement will be executed by executing the update `UPDATE R SET a = a * 2 WHERE b = 5` and afterwards we will compute the provenance of the update operation. Per default this will be the provenance of the whole updated table. If the user only wants to see the provenance of updated tuples she has to use the `WITH ONLY UPDATED` option:
+
+```sql
+PROVENANCE WITH ONLY UPDATED OF (UPDATE R SET a = a * 2 WHERE b = 5);
+```
+--->
+To capture the provenance, you have to know the transaction XID (transaction identifier) of a transaction that was executed at some point in the past. To get the internal identifier of a transaction use Oracle's audit logging facility [https://blogs.oracle.com/imc/entry/oracle_database_12c_new_unified](https://blogs.oracle.com/imc/entry/oracle_database_12c_new_unified):  For instance, to compute provenance for transaction `12345` run:
+
+```sql
+PROVENANCE OF TRANSACTION 12345;
+```
+
+<!-- or -->
+
+<!-- ```sql -->
+<!-- PROVENANCE OF (UPDATE R SET a = a + 2 WHERE b = 5; DELETE FROM R WHERE b > 3;); -->
+<!-- ``` -->
+
+The user can also select the table modified by the transaction for which provenance should be tracked. The default is the last table updated by the transaction.
+If you want to compute the provenance of a different table modified by the transaction then you have to use the `WITH TABLE X` option:
+
+```sql
+PROVENANCE WITH TABLE S OF TRANSACTION 12345;
+```
+
+To restrict the results to rows modified by the transaction, add the `ONLY UPDATED` option:
+
+
+```sql
+PROVENANCE WITH ONLY UPDATED OF TRANSACTION 12345;
+```
+
+Furthermore, to show intermediate versions of the tracked table as seen by each update of the transaction add the `SHOW INTERMEDIATE` option:
+
+```sql
+PROVENANCE WITH SHOW INTERMEDIATE OF TRANSACTION 12345;
+```
+
+When the `STATEMENT ANNOTATIONS` option is given then additional boolean attributes are added to the schema which store for each row which of the transaction's updates did modify this row:
+
+```sql
+PROVENANCE WITH STATEMENT ANNOTATIONS OF TRANSACTION 12345;
+```
+
+
+<!---
+## Provenance Computation Options
+
+The user can select the provenance to by using the optional  `TYPE (provenancetype)` . The default is the standard perm provenance semantics ( **PI-CS** ). For example,
+
+```sql
+PROVENANCE TYPE COPY OF (SELECT * FROM r);
+```
+--->
+
 
 # Reenacting Operations
 

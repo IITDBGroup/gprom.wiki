@@ -15,7 +15,8 @@
 
 * [SQL + Provenance][provsql]
 * [SQL + temporal][temporal]
-* [Datalog with Provenance][provdl]
+* [SQL for uncertain and dirty data][uncertain]
+* [Datalog + Provenance][provdl]
 
 ## Usage ##
 
@@ -25,10 +26,12 @@
 
 ## Research
 
-* [GProM Research Webpage](http://www.cs.iit.edu/%7edbgroup/research/gprom.php)
+* [GProM Research Webpage](https://www.cs.uic.edu/~bglavic/dbgroup/projects/gprom.html)
 * [Reenactment][reenactment]
 * [Why- and Why-not Provenance for Datalog][whywhynot]
 * [Optimization][optimization]
+* [Uncertainty-annotated Databases][uadb]
+* [Temporal Snapshot-reducible Semantics][tempresearch]
 
 [home]: https://github.com/IITDBGroup/gprom/wiki/Home
 [installation]: https://github.com/IITDBGroup/gprom/wiki/installation
@@ -39,7 +42,10 @@
 [provsql]: https://github.com/IITDBGroup/gprom/wiki/sql_extensions
 [provdl]: https://github.com/IITDBGroup/gprom/wiki/lang_datalog
 [climan]: https://github.com/IITDBGroup/gprom/blob/master/doc/gprom_man.md
-[reenactment]: https://github.com/IITDBGroup/gprom/wiki/research_reenactment
+[reenactment]: https://www.cs.uic.edu/~bglavic/dbgroup/projects/updateprov.html
 [whywhynot]: https://github.com/IITDBGroup/gprom/wiki/datalog_prov
 [optimization]: https://github.com/IITDBGroup/gprom/wiki/research_optimization
 [temporal]: https://github.com/IITDBGroup/gprom/wiki/temporal
+[uncertain]: https://github.com/IITDBGroup/gprom/wiki/uncertain
+[uadb]: https://www.cs.uic.edu/~bglavic/dbgroup/projects/ua-db.html
+[tempresearch]: https://www.cs.uic.edu/~bglavic/dbgroup/projects/tempdb.html

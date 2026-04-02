@@ -1,6 +1,6 @@
 # Temporal Queries
 
-GProM also support **snapshot semantics**, a class of temporal queries which interpret a non-temporal query over a temporal database by showing how the result of the query evolves over time. For example, consider a query that counts the number of items in a warehouse:
+GProM also support **snapshot-reducible semantics**, a class of temporal queries which interprets a non-temporal query over a temporal database by showing how the result of the query evolves over time. For example, consider a query that counts the number of items in a warehouse:
 
 ~~~sql
 SELECT count(*) FROM warehouse;
@@ -8,7 +8,7 @@ SELECT count(*) FROM warehouse;
 
 Interpreted under snapshot semantics over a temporal database the records the content of the warehouse at each point, this query returns how many items are in the warehouse at each point in time.
 
-To evaluate a query under snapshot semantics, you have to wrap it in a ~SEQUENCED TEMPORAL~ statement like so:
+To evaluate a query under snapshot semantics, you have to wrap it in a `SEQUENCED TEMPORAL` statement like so:
 
 ~~~sql
 SEQUENCED TEMPORAL (
@@ -16,7 +16,7 @@ SEQUENCED TEMPORAL (
 );
 ~~~
 
-GProM expects the input relation of a snapshot semantics query to associate a time interval with each row that is stored as two attributes (begin and end of the interval). You have specify for every table accessed by the snapshot semantics query the names  of these two attributes. For example, if you store time for the warehouse table in attributes `time_begin` and `time_end`, then our example query from above would be written as:
+GProM expects the input relation of a snapshot semantics query to associate a time interval with each row that is stored as two attributes (the start and end of the interval). You have specify for every table accessed by the snapshot semantics query the names  of these two attributes. For example, if you store time for the warehouse table in attributes `time_begin` and `time_end`, then our example query from above would be written as:
 
 ~~~sql
 SEQUENCED TEMPORAL (
@@ -25,7 +25,7 @@ SEQUENCED TEMPORAL (
 );
 ~~~
 
-For example, consider the following GProM session:
+For example, consider the following GProM session. During time interval `[1,2)` there are 3 items in the warehouse (*cake*,*fruit*, and *bacon*`).
 
 ~~~
 Oracle SQL - Postgres:postgres@127.0.0.1:gpromtest$SELECT * FROM warehouse ORDER BY time_begin, time_end;

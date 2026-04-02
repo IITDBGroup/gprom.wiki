@@ -2,91 +2,64 @@
 
 We have automated builds setup for several [docker](https://www.docker.com/) images that enable users to quickly setup a working GProM system. These images are available on [https://hub.docker.com/](https://hub.docker.com/). 
 
+## TLDR
+
+Run the gprom repl on the included duckdb database:
+
+```shell
+docker run --rm -ti iitdbgroup/gprom:latest
+
+Welcome to the GProM 1.0.3 command line interface
+Please input a SQL command, '\q' to exit the program, or '\h' for help
+======================================================================
+
+Oracle SQL - DuckDB:/dbs/duckdb.db$PROVENANCE OF (SELECT sum(a) FROM r);
+ SUM(A) | PROV_R_A | PROV_R_B |
+-------------------------------
+ 6      | 1        | 1        |
+ 6      | 1        | 2        |
+ 6      | 2        | 1        |
+ 6      | 2        | 3        |
+Oracle SQL - DuckDB:/dbs/duckdb.db$\q
+```
+
+Use a different backend, your own database, the Datalog frontend:
+
+```shell
+# use sqlite db in the image
+docker run --rm -ti iitdbgroup/gprom:latest gprom -backend sqlite -db /dbs/sqlite.db
+
+# connect to postgres run in a different container
+docker run --name my-postgres -e POSTGRES_PASSWORD=test -d postgres
+docker run --rm --link my-postgres:postgres -ti iitdbgroup/gprom:latest gprom -backend postgres -host postgres -user postgres -port 5432 -passwd test -db postgres
+
+# connect to postgres running on your local host (mac), user postgres
+docker run --rm -ti iitdbgroup/gprom:latest gprom -backend postgres -host host.docker.internal -user postgres -passwd test -port 5432 -db postgres
+
+# mount your own duckdb database
+docker run --rm -v /Users/lord_pretzel/systems/duckdb:/mydbs -ti iitdbgroup/gprom:latest gprom -backend duckdb -db /mydbs/tpch-10gb.db
+
+# use the Datalog frontend instead of the SQL frontend
+docker run --rm -ti iitdbgroup/gprom:latest gprom -frontend dl
+```
+
 ## Overview of images
 
-- `docker pull iitdbgroup/gprom-ubuntu-example-sqlite`: Ubuntu image with preinstalled GProM compiled to support the sqlite backend. Per default runs gprom CLI and connects to an sqlite database `gprom/src/examples/test.db` that is part of the GProM github repository
-- `docker pull iitdbgroup/gprom-ubuntu-example-sqlite-datalog`: Same as `iitdbgroup/gprom-ubuntu-example-sqlite` but starts `gprom` with the Datalog frontend
-- `docker pull iitdbgroup/gprom-debian-all-backends`: A debian image with GProM compiled with support for all backends and Java support
+- `docker pull iitdbgroup/gprom`: Oracle linux image with preinstalled GProM compiled that supports the `postgres`, `duckdb`, `sqlite`, `monetdb`, `oracle`, and `mssql` backends. The image is build for `amd64` and `arm64` (the arm image does not support the `mssql` backend). Per default runs gprom CLI using the `duckdb` backend and connects to an example database `/dbs/duckdb.db`.
+- `docker pull iitdbgroup/gprom-build-env`: This image is used for CI to build gprom in an environment with all dependencies preinstalled
+- `docker pull iitdbgroup/gprom-dev`: An image that with a desktop gui accessible through VNC. This is meant for debugging GProM on linux to use tools like valgrind.
 
-### General information
+### Image iidbgroup/gprom
 
-All images have gprom installed under `/usr/local/bin/gprom`. The source code git repository is available under `/gprom/src`. Most images are setup to start the gprom CLI when a container is created based on the image. To override this change the `--entrypoint` to the command you would like to run, e.g., 
+[![](https://images.microbadger.com/badges/image/iitdbgroup/gprom.svg)](https://microbadger.com/images/iitdbgroup/gprom "Get your own image badge on microbadger.com")
 
-~~~
-docker run -ti --entrypoint /bin/bash iitdbgroup/gprom-ubuntu-example-sqlite
-~~~
 
-would create an interactive shell.
-
-## Image iitdbgroup/gprom-ubuntu-example-sqlite
-
-[![](https://images.microbadger.com/badges/image/iitdbgroup/gprom-ubuntu-example-sqlite.svg)](https://microbadger.com/images/iitdbgroup/gprom-ubuntu-example-sqlite "Get your own image badge on microbadger.com")
-
-This image starts `gprom` with the Oracle SQL frontend connecting to the example SQLite database (stored in  `gprom/src/examples/test.db` in the image). For instance to start a new container run:
+The `iitdbgroup/gprom` image has gprom installed under `/gprom/install/bin/gprom`. The source code git repository is available under `/gprom/src`. The image is setup to start the gprom CLI when a container is created based on the image. To override this change the `--entrypoint` to the command you would like to run, e.g., 
 
 ~~~
-docker run -ti --name mygprom iitdbgroup/gprom-ubuntu-example-sqlite
+docker run -ti --rm --entrypoint /bin/bash iitdbgroup/gprom-ubuntu-example-sqlite
 ~~~
 
-This will start the container named `mygprom` and opens an interactive shell that runs `gprom`. An example session is shown below:
+would create an interactive bash shell.
 
-~~~
-$docker run -ti --name mygprom iitdbgroup/gprom-ubuntu-example-sqlite 
-
-GProM Commandline Client
-Please input a SQL command, '\q' to exit the program, or '\h' for help
-======================================================================
-
-Oracle SQL - SQLite:/gprom/src/examples/test.db$SELECT * FROM r;
- A | B |
---------
- 1 | 1 |
- 2 | 3 |
- Oracle SQL - SQLite:/gprom/src/examples/test.db$PROVENANCE OF (SELECT A FROM r);
- A | PROV_R_A | PROV_R_B |
---------------------------
- 2 | 2        | 3        |
- 1 | 1        | 1        |
-Oracle SQL - SQLite:/gprom/src/examples/test.db$\q
-~~~
-
-Note that `\q` quits the gprom CLI. This will stop the created container. To restart the `gprom` shell run
-
-~~~
-docker start -i mygprom
-~~~
-
-To start an bash shell in a GProM container overwrite the entrypoint:
-
-~~~
-docker run -ti --name gpromshell --entrypoint /bin/bash iitdbgroup/gprom-ubuntu-example-sqlite 
-~~~
-
-## Image iitdbgroup/gprom-ubuntu-example-sqlite-datalog
-
-
-[![](https://images.microbadger.com/badges/image/iitdbgroup/gprom-ubuntu-example-sqlite-datalog.svg)](https://microbadger.com/images/iitdbgroup/gprom-ubuntu-example-sqlite-datalog "Get your own image badge on microbadger.com")
-
-This is an extension of `iitdbgroup/gprom-ubuntu-example-sqlite` overriding the default commandline arguments to run `gprom` with the Datalog frontend. Example usage:
-
-~~~
-$docker run -ti iitdbgroup/gprom-ubuntu-example-sqlite-datalog
-ERROR (logger.c:106) log level set to: 1
-GProM Commandline Client
-Please input a SQL command, '\q' to exit the program, or '\h' for help
-======================================================================
-
-Datalog - SQLite:/gprom/src/examples/test.db$Q(X) :- R(X,Y).
- A0 |
------
- 1  |
- 2  |
-Datalog - SQLite:/gprom/src/examples/test.db$\q
-$
-~~~
-
-## Image iitdbgroup/gprom-debian-all-backends
-
-[![](https://images.microbadger.com/badges/image/iitdbgroup/gprom-debian-all-backends.svg)](https://microbadger.com/images/iitdbgroup/gprom-debian-all-backends "Get your own image badge on microbadger.com")
-
-This image contains gprom build with support for all backend databases
+The included gprom is build with support for all backends: `postgres`, `duckdb`, `sqlite`, `monetdb`, `oracle`, and `mssql`. This image comes in an `amd64` and `arm64` version. The arm version does not support the mssql backend.

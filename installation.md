@@ -9,13 +9,13 @@ GProM is written in C and is build using the GNU suite of build tools. GProM can
     + **GNU autotools**
     + **libtool**
     + **flex** and **bison** (2.7 or higher)
-
+    + **readline [OPTIONAL]**: to have a command history in the GProM repl
+    
 The following tools are optional, but useful for development:
 
 + A debugger: e.g., **gdb**
 + A profiler: e.g., **gprof** or **google performance tools**
 + **valgrind**
-+ **readline**: to have a command history in the GProM shell
 + **ant**: to build the Java bindings (currently not fully operational)
 
 ## Optional dependencies (for backends)
@@ -34,6 +34,8 @@ To build with SQLite support you need to install
 + SQLite3, install the development version as package  **sqlite3-dev** 
 
 To build with MonetDB support you need the Mapi library
+
+To build with duckdb support you need the duckdb headers and library
 
 # Quick Walk-through
 
@@ -141,6 +143,7 @@ The steps in this section have to be followed if you plan to install with Postgr
 ```sh
 sudo apt-get install libpq-dev
 ```
+
 Unless you plan to connect to an existing Postgres database server, you may also want to install PostgreSQL itself:
 
 ```sh
@@ -165,6 +168,10 @@ On Mac OS X you can use a package manager like `fink`, `homebrew`, or `macports`
 
 Please have a look at [https://www.monetdb.org/Downloads](https://www.monetdb.org/Downloads) to see how to install and setup MonetDB. 
 
+## Install Duckdb (OPTIONAL)
+
+
+
 ## Build GProM ##
 
 Clone the repository from github and  switch to the directory you cloned the git repository into, e.g.,
@@ -179,17 +186,26 @@ cd $HOME/gprom
 ./autogen.sh
 ```
 
-+ Then you need to run configure. We support several configuration options. All supported options are shown at this end of this page. The most important ones are the options that tell our system where to find the OCI and OCILIB libraries and options that determine which backends should be supported. These are:
-	+ `--with-oci-lib=X` - set location of Oracle OCI library shared library files
-	+ `--with-oci-headers=X` - set location of Oracle OCI library header files
-	+ `--with-ocilib=X` - set location of OCILIB library
-	+ `--with-libpq=X` - set location of PostgreSQL libpq library
-	+ `--disable-oracle` - do not build with support for Oracle backends
-	+ `--disable-postgres` - do not build with support for Postgres backends
-    + `--disable-sqlite` - do not build with support for SQLite backends
-    + `--disable-monetdb` - do not build with support for MonetDB backends
++ Then you need to run configure. We support several configuration options. All supported options are shown at this end of this page. The most important ones are the options that select what backends to support and where to find the libraries and headers for the backends. These are:
+    + `--enable-sqlite` - build with support for Sqlite
+        + `--with-sqlite` - location of Sqlite library
+    + `--enable-postgres` - build with support for PostgreSQL
+    	+ `--with-libpq` - location of PostgreSQL `libpq` library
+        + `--with-libpq-headers` - location of PostgresSQL `libpq` headers
+    + `--enable-duckdb` - build with support for Duckdb
+        + `--with-duckdb-lib` - location of the duckdb library
+        + `--with-duckdb-headers` - location of the duckdb headers
+    + `--enable-monetdb` - build with support for MonetDB
+        + `--with-mapi-lib` - location of mapi libraries
+        + `--with-mapi-headers` - location of mapi headers
+    + `--enable-mssql` - build with support for SQLServer
+        + `--with-mssql-headers` - location of MSSQL headers
+    + `--enable-oracle` - build with support for Oracle
+        + `--with-oci-lib=X` - set location of Oracle OCI library shared library files
+	    + `--with-oci-headers=X` - set location of Oracle OCI library header files
+	    + `--with-ocilib=X` - set location of OCILIB library
 
-Assuming you have installed OCILIB into `$HOME/ocilib` and OCI into `$HOME/instantclient`, you would run configure like this:
+For example, for Oracle assuming you have installed OCILIB into `$HOME/ocilib` and OCI into `$HOME/instantclient`, you would run configure like this:
 
 ```sh
 ./configure --with-oci-lib=$HOME/instantclient --with-oci-headers=$HOME/instantclient/sdk/include --with-ocilib=$HOME/ocilib
@@ -200,18 +216,18 @@ If you are building with Oracle backend support and `configure` does not find ei
 + Now you can build the system by calling make:
 
 ```sh
-make
+make -j
 ```
 
 + Run make install to install the `gprom` binary and manual file
 
 ```sh
-sudo make install
+sudo make -j install
 ```
 
 Now you should be able to run the GProM shell:
 
-```sh
+```shell
 gprom
 ```
 
@@ -223,21 +239,43 @@ Run `gprom -help` to see available commandline options or have a look at the man
 
 Below is a description of all GProM-specific configure options.
 
-+ `--disable-assert` - Turn off assertions
-+ `--disable-oracle` - Disable compilation with support for Oracle backends
-+ `--disable-postgres` - Disable compilation with support for Postgres backends
-+ `--disable-sqlite` - Disable compilation with support for SQLite backends
-+ `--disable-monetdb` - Disable compilation with support for MonetDB backends
-+ `--disable-java` - Disable building of Java bindings
-+ `--disable-readline` - Disable compilation with support for readline library in the client
-+ `--disable-logging` - Disable logging
-+ `--enable-link-perftools` - Link against google perftools library
-+ `--enable-gprof` - Activate profiling with gprof
-+ `--disable-assert` - Disable assertions
-+ `--disable-debug` - Disable compilation with debugging symbols
-+ `--disable-timing` - Disable compilation with timing instrumentation
-+ `--with-oci-lib=X` - set location of Oracle OCI library shared library files
-+ `--with-oci-headers=X` - set location of Oracle OCI library header files
-+ `--with-ocilib=X` - set location of OCILIB library
-+ `--with-libpq=X` - set location of PostgreSQL libpq library
-+ `--with-mapi=X` - set location of MonetDB mapi library
+```sh
+Optional Features:
+  --enable-oracle         Enable compilation with support for Oracle backends
+  --enable-postgres       Enable compilation with support for Postgres
+                          backends
+  --enable-sqlite         Enable compilation with support for SQLite backends
+  --enable-duckdb         Enable compilation with support for DuckDB backends
+  --enable-monetdb        Enable compilation with support for MonetDB backends
+  --enable-odbc           Enable compilation with support for ODBC backends
+  --enable-mssql          Enable compilation with support for MSSQL ODBC
+                          backends
+  --enable-java           Enable building of Java bindings and tests
+  --disable-readline      Disable compilation with support for readline
+                          library (command history)
+  --enable-cplex          activate support for cplex
+  --disable-logging       Disable logging
+  --enable-link-perftools Link against google perftools library
+  --enable-gprof          activate profiling with gprof
+  --disable-assert        Disable assertions
+  --disable-debug         Disable compilation with debugging symbols
+  --disable-timing        Disable compilation with timing instrumentation
+
+Optional Packages:
+  --with-cplex
+  --with-libz3
+  --with-oci
+  --with-oci-headers
+  --with-oci-lib
+  --with-ocilib
+  --with-libpq
+  --with-libpq-headers
+  --with-sqlite
+  --with-duckdb-lib
+  --with-duckdb-headers
+  --with-mapi-lib
+  --with-mapi-headers
+  --with-odbc
+  --with-odbc-headers
+  --with-mssql-headers
+```

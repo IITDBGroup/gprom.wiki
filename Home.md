@@ -10,8 +10,8 @@ If you are new to GProM, then we recommend you to have a look at the [installati
 
 Currently, GProM supports two frontend languages:
 
-* A subset of Oracle's SQL dialect extended with provenance features supporting provenance computation for SQL queries, updates, and transaction. Furthermore, the system supports export of provenance into the JSON serialization defined for the WWW PROV standard. The following [wiki page](https://github.com/IITDBGroup/gprom/wiki/sql_extensions) describes the supported provenance extensions.
-* Datalog with support for generating provenance graphs that explain why a tuple exists or is missing from the answer of a query. This frontend language is described [here](https://github.com/IITDBGroup/gprom/wiki/datalog_prov).
+* **SQL**: A subset of Oracle's SQL dialect with some features from other databases extended with provenance features supporting provenance computation for SQL queries, updates, and transaction as well as sequenced [temporal](https://github.com/IITDBGroup/gprom/wiki/temporal) queries, and [uncertain](https://github.com/IITDBGroup/gprom/wiki/uncertain) query processing. Furthermore, the system supports export of provenance into the JSON serialization defined for the WWW PROV standard. The following [wiki page](https://github.com/IITDBGroup/gprom/wiki/sql_extensions) describes the supported provenance extensions.
+* **Datalog** with support for generating provenance graphs that explain why a tuple exists or is missing from the answer of a query and for computing linage. This frontend language is described [here](https://github.com/IITDBGroup/gprom/wiki/datalog_prov).
 
 ## Clients and APIs
 
@@ -22,7 +22,7 @@ Currently, GProM supports two frontend languages:
 
 ## Supported Backends
 
-Currently, GProM fully supports **Oracle** and has limited support for **SQLite**, **PostgreSQL**, and **MonetDB**. 
+Currently, GProM supports **PostgreSQL**, **Duckdb**, **SQLite**, **MonetDB**, **Oracle**, **SQLServer**. 
 
 ## Plugin Guide
 
@@ -32,6 +32,6 @@ Most components in GProM are pluggable and can be replaced. Plugins are used to 
 
 GProM features a heuristic and cost-based optimizer for relational algebra and provenance instrumentation. 
 
-## Research behind GProM
+## The Research behind GProM
 
-The functionality of GProM is based on a long term research effort by the [IIT DBGroup](http://www.cs.iit.edu/~dbgroup/) studying how to capture provenance on-demand using instrumentation. Links to [publications](http://www.cs.iit.edu/~dbgroup/publications) and more research oriented descriptions of the techniques implemented in GProM can be found at [http://www.cs.iit.edu/~dbgroup/research](http://www.cs.iit.edu/~dbgroup/research).
+The functionality of `GProM` is based on a long term research effort by the [UIC DBGroup](https://www.cs.uic.edu/~bglavic/dbgroup) studying how to capture provenance on-demand using instrumentation. Links to [publications](https://www.cs.uic.edu/~bglavic/dbgroup/publications) and more research oriented descriptions of the techniques implemented in GProM can be found at [https://www.cs.uic.edu/~bglavic/dbgroup/projects/gprom.html](https://www.cs.uic.edu/~bglavic/dbgroup/projects/gprom.html).
