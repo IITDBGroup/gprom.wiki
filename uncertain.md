@@ -1,6 +1,6 @@
 # Uncertain Data and Querying Dirty Data
 
-GProM supports querying data that is uncertain or dirty producing conservative answers bounding all possible outcomes and providing an under-approximation of what is guaranteed to be true (certain answers). This functionality is based on [Uncertainty-annnotated database (UA-DB] model][uadb] where uncertainty is encoded using intervals instead of concrete values and bounds on the multiplicities (number of duplicates of tuples). This [SIGMOD blog article][sigmodblog] provides a gentle introduction.
+GProM supports querying data that is uncertain or dirty producing conservative answers bounding all possible outcomes and providing an under-approximation of what is guaranteed to be true (certain answers). This functionality is based on [Uncertainty-annnotated database (UA-DB) model][uadb] where uncertainty is encoded using intervals instead of concrete values and bounds on the multiplicities (number of duplicates of tuples). This [SIGMOD blog article][sigmodblog] provides a gentle introduction.
 
 ## Uncertainty-Annotated Databases
 
